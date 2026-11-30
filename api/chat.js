@@ -120,6 +120,14 @@ module.exports = async function handler(req, res) {
   const reader = upstream.body.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
+  // 聊天框是纯文本：去掉模型偶尔输出的 Markdown 加粗「**」。结尾单个「*」先留着，和下一段拼起来再判断
+  let carry = '';
+  const emit = (text) => {
+    let out = (carry + text).replace(/\*\*/g, '');
+    carry = '';
+    if (out.endsWith('*')) { carry = '*'; out = out.slice(0, -1); }
+    if (out) res.write(out);
+  };
   try {
     while (true) {
       const { done, value } = await reader.read();
@@ -134,7 +142,7 @@ module.exports = async function handler(req, res) {
         if (data === '[DONE]') continue;
         try {
           const delta = JSON.parse(data).choices?.[0]?.delta?.content;
-          if (delta) res.write(delta);
+          if (delta) emit(delta);
         } catch { /* 跳过不完整的行 */ }
       }
     }
@@ -142,6 +150,7 @@ module.exports = async function handler(req, res) {
     console.error('deepseek stream interrupted:', error.name);
   } finally {
     clearTimeout(timer);
+    if (carry) res.write(carry);
     res.end();
   }
 };
