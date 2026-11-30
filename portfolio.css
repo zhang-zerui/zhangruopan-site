@@ -439,3 +439,16 @@ html[lang^="en"] #rp-site .v-en {display:inline}
   #rp-site .rp-arch-results {gap:12px 24px}
 }
 #rp-site .rp-detail h1+.rp-arch,#rp-site .rp-detail .rp-case-link+.rp-arch {margin-top:36px}
+
+/* 桌宠：气泡边框改金色；手机端缩小、固定在角落、不再遮挡正文 */
+.pet-bubble {border-color:color-mix(in srgb,#f2b45a 38%,transparent)!important}
+.pet-bubble::after {border-color:color-mix(in srgb,#f2b45a 38%,transparent)!important}
+@media(max-width:700px) {
+  .pet-dock {left:auto!important;top:auto!important;right:6px;bottom:calc(8px + env(safe-area-inset-bottom))}
+  .pet-bubble {display:none!important}
+  .pet-open-button {width:60px!important;height:78px!important}
+  .pet-dock::before {left:9px;right:9px;bottom:1px;height:14px}
+  .pet-dock .pet-minimize {display:none}
+  #rp-site .rp-footer {padding-bottom:104px}
+  #rp-site .rp-detail,#rp-site .rp-text-page {padding-bottom:110px}
+}
