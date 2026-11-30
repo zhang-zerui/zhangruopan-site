@@ -830,13 +830,13 @@ class Component extends DCLogic {
   // with the same token the matching section uses.
   currentPetGlow() {
     const byAction = {
-      idle: "var(--lx-sapphire)",
-      wave: "var(--lx-sapphire)",
-      think: "var(--lx-amethyst)",
-      talk: "var(--lx-sapphire)",
-      celebrate: "var(--lx-jade)",
-      sleep: "var(--lx-amethyst)",
-      drag: "var(--lx-glacier)"
+      idle: "#f2b45a",
+      wave: "#f2b45a",
+      think: "#e9a23b",
+      talk: "#f2b45a",
+      celebrate: "#ffd27a",
+      sleep: "#c9a27a",
+      drag: "#f5c26b"
     };
     if (this.state.dragging) return byAction.drag;
     return byAction[this.state.petAction] || byAction.idle;
