@@ -394,3 +394,48 @@ html[lang^="en"] #rp-site .v-en {display:inline}
   #rp-site .rp-receipt-toggle {right:8px;top:8px;min-height:30px;padding:0 10px;font-size:12px}
   .rp-receipt {right:50%;transform:translateX(50%);width:calc(100% - 8px);min-width:0}
 }
+
+/* 方案拆解图：数据 / 规则 / 模型 / 人工 四色，统一用于所有案例 */
+#rp-site .rp-arch {--k-data:#5f7186;--k-data-bg:#eef2f6;--k-rule:#2c7a52;--k-rule-bg:#e7f3ec;--k-model:#6a50a7;--k-model-bg:#efeaf8;--k-human:#b0661a;--k-human-bg:#fbf0e2;
+  margin:8px 0 64px;padding:28px 28px 24px;border:1px solid var(--rp-edge);border-radius:20px;background:var(--rp-paper);font-family:var(--rp-sans)}
+[data-theme="dark"] #rp-site .rp-arch {--k-data:#a9b7c8;--k-data-bg:#2b3138;--k-rule:#86d3a8;--k-rule-bg:#22332a;--k-model:#c3b2f2;--k-model-bg:#2f2a3d;--k-human:#f0b673;--k-human-bg:#3a2e20}
+.rp-arch figcaption {display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:end;margin-bottom:22px}
+.rp-arch-kicker {grid-column:1;font:600 12px/1.4 var(--rp-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--rp-muted)}
+.rp-arch figcaption strong {grid-column:1;font:600 21px/1.35 var(--rp-sans);letter-spacing:-.01em;text-wrap:pretty}
+.rp-arch-legend {grid-column:2;grid-row:1/3;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rp-arch-legend i {display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font:500 12px/1.4 var(--rp-sans);font-style:normal;background:var(--bg);color:var(--fg)}
+.rp-arch-legend i::before {content:"";width:7px;height:7px;border-radius:2px;background:var(--fg)}
+.rp-arch [data-k="data"] {--fg:var(--k-data);--bg:var(--k-data-bg)}
+.rp-arch [data-k="rule"] {--fg:var(--k-rule);--bg:var(--k-rule-bg)}
+.rp-arch [data-k="model"] {--fg:var(--k-model);--bg:var(--k-model-bg)}
+.rp-arch [data-k="human"] {--fg:var(--k-human);--bg:var(--k-human-bg)}
+#rp-site .rp-arch-steps {list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px}
+.rp-arch-steps li {position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 14px 16px;border-radius:12px;background:var(--bg);border-top:3px solid var(--fg)}
+.rp-arch-steps li+li::before {content:"→";position:absolute;left:-18px;top:50%;transform:translateY(-50%);font:500 15px/1 var(--rp-sans);color:var(--rp-muted)}
+.rp-arch-steps em {font:600 11px/1.3 var(--rp-sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.rp-arch-steps b {font:600 15px/1.35 var(--rp-sans);color:var(--rp-fg)}
+.rp-arch-steps li>span {font:400 13px/1.5 var(--rp-sans);color:var(--rp-muted)}
+#rp-site .rp-arch-loop {display:flex;gap:10px;align-items:baseline;margin-top:16px!important;padding:11px 14px;border:1px dashed var(--rp-edge);border-radius:10px;font:400 14px/1.5 var(--rp-sans);color:var(--rp-fg)}
+.rp-arch-loop::before {content:"↻";color:var(--k-model);font-weight:600}
+.rp-arch-loop em {flex:none;font:600 13px/1.5 var(--rp-sans);font-style:normal;color:var(--k-model)}
+#rp-site .rp-arch-results {list-style:none;margin:18px 0 0!important;padding:16px 0 0!important;border-top:1px solid var(--rp-edge);display:flex;flex-wrap:wrap;gap:14px 36px}
+.rp-arch-results li {display:flex;flex-direction:column;gap:2px}
+.rp-arch-results b {font:600 26px/1.15 var(--rp-sans);letter-spacing:-.02em;color:var(--rp-purple)}
+.rp-arch-results li>span {font:400 13px/1.4 var(--rp-sans);color:var(--rp-muted)}
+@media(max-width:900px) {
+  #rp-site .rp-arch-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rp-arch-steps li+li::before {display:none}
+}
+@media(max-width:700px) {
+  #rp-site .rp-arch {margin:0 0 40px;padding:20px 16px 18px;border-radius:16px}
+  .rp-arch figcaption {grid-template-columns:1fr}
+  .rp-arch-legend {grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:6px}
+  .rp-arch figcaption strong {font-size:18px}
+  #rp-site .rp-arch-steps {grid-template-columns:1fr;gap:18px}
+  .rp-arch-steps li+li::before {display:block;content:"↓";left:50%;top:-16px;transform:translateX(-50%)}
+  #rp-site .rp-arch-loop {flex-direction:column;gap:2px}
+  .rp-arch-loop::before {display:none}
+  .rp-arch-results b {font-size:22px}
+  #rp-site .rp-arch-results {gap:12px 24px}
+}
+#rp-site .rp-detail h1+.rp-arch,#rp-site .rp-detail .rp-case-link+.rp-arch {margin-top:36px}
