@@ -299,3 +299,50 @@ html[lang^="en"] #rp-site .v-en {display:inline}
 @media(prefers-reduced-motion:reduce) {
   #rp-site *,#rp-site *::before,#rp-site *::after {transition:none!important}
 }
+
+/* 首屏：身份 + 状态 + 入口 + 三张代表项目卡，店面插画缩小为点缀 */
+.rp-hero {padding-top:44px;text-align:left}
+#rp-outside {display:grid;grid-template-columns:1fr 380px;gap:0 48px;align-items:center}
+#rp-outside .rp-intro-copy {grid-column:1;grid-row:1}
+#rp-outside .rp-storefront {grid-column:2;grid-row:1;margin-top:0;border-radius:22px}
+#rp-outside .rp-seasons {display:none}
+#rp-outside .rp-enter-tag {font-size:12px}
+#rp-site .rp-hero-kicker {font:500 15px/1.4 var(--rp-sans);color:var(--rp-muted);letter-spacing:.02em}
+#rp-site .rp-hero-title {font:600 52px/1.1 var(--rp-sans);letter-spacing:-.025em;margin-top:10px}
+@media(min-width:901px) {html[lang^="en"] #rp-site .rp-hero-title {font-size:44px}}
+#rp-site .rp-hero-title small {display:block;margin-top:6px;font:italic 400 26px/1.35 var(--rp-serif);letter-spacing:0;color:var(--rp-purple)}
+#rp-site .rp-hero-meta {display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:18px;font:500 16px/1.4 var(--rp-sans)}
+.rp-avail {display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:99px;background:#e3f1e1;color:#24602b}
+.rp-avail i {width:8px;height:8px;border-radius:50%;background:#2f9a3c}
+[data-theme="dark"] .rp-avail {background:#203a23;color:#a6dcac}
+#rp-site .rp-hero-ctas {display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+#rp-site .rp-btn {display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid var(--rp-fg);border-radius:99px;font:500 16px/1 var(--rp-sans);color:var(--rp-fg);text-decoration:none}
+#rp-site .rp-btn-primary {background:var(--rp-fg);color:var(--rp-bg)}
+#rp-site .rp-btn:hover {border-color:var(--rp-purple)}
+#rp-site .rp-btn-primary:hover {background:var(--rp-purple);color:#fff}
+#rp-site .rp-hero-cards {grid-column:1/3;grid-row:2;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+#rp-site .rp-hero-card {display:flex;flex-direction:column;gap:6px;padding:20px 22px;border:1px solid var(--rp-edge);border-radius:16px;background:var(--rp-paper);color:var(--rp-fg);text-decoration:none}
+#rp-site .rp-hero-card:hover {border-color:var(--rp-purple)}
+.rp-hero-card-name {font:600 17px/1.3 var(--rp-sans)}
+.rp-hero-card-co,.rp-hero-card-note {font:400 14px/1.45 var(--rp-sans);color:var(--rp-muted)}
+.rp-hero-card-co {font-size:13px}
+.rp-hero-card strong {margin-top:10px;font:600 34px/1.1 var(--rp-sans);letter-spacing:-.02em;color:var(--rp-purple)}
+@media(max-width:900px) {
+  #rp-outside {grid-template-columns:1fr 280px;gap:0 32px}
+  #rp-site .rp-hero-title {font-size:44px}
+}
+@media(max-width:700px) {
+  .rp-hero {padding-top:20px}
+  #rp-outside {display:flex;flex-direction:column;align-items:stretch}
+  #rp-outside .rp-storefront {order:-1;width:100%;aspect-ratio:2.6/1;margin-bottom:20px;border-radius:16px}
+  #rp-outside .rp-storefront img {height:100%;object-fit:cover}
+  #rp-site .rp-hero-title {font-size:36px}
+  #rp-site .rp-hero-title small {font-size:20px}
+  #rp-site .rp-hero-meta {gap:8px 12px;margin-top:14px;font-size:14px}
+  #rp-site .rp-hero-ctas {gap:10px;margin-top:22px}
+  #rp-site .rp-btn {min-height:44px;padding:0 18px;font-size:15px}
+  #rp-site .rp-hero-cards {grid-template-columns:1fr;gap:10px;margin-top:28px}
+  #rp-site .rp-hero-card {padding:16px 18px}
+  .rp-hero-card strong {margin-top:4px;font-size:28px}
+}
+
