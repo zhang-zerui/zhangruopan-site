@@ -295,11 +295,11 @@
   });
   /* The existing chat navigates with replaceState and does not dispatch hashchange. */
   document.addEventListener('click', event => {
-    if (!event.target.closest('.chat-reference')) return;
+    if (!(event.target instanceof Element) || !event.target.closest('.chat-reference')) return;
     requestAnimationFrame(() => requestAnimationFrame(() => showRoute()));
   }, true);
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || dialog.open || event.target.closest('#rp-pet-shell')) return;
+    if (event.key !== 'Escape' || dialog.open || (event.target instanceof Element && event.target.closest('#rp-pet-shell'))) return;
     if (!workMenu.hidden) { setWorkMenu(false); workButton.focus(); }
     else if (nav.dataset.mobileOpen === 'true') { setMobileMenu(false); menuButton.focus(); }
     else if (!inside.hidden && currentView === 'home') setShopInterior(false, true);

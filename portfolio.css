@@ -731,3 +731,8 @@ html[lang^="en"] #rp-site .v-en {display:inline}
 #rp-site .rp-level {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px!important;font:400 14px/1.5 var(--rp-sans);color:var(--rp-muted)}
 .rp-level i {padding:3px 10px;border-radius:8px;background:var(--rp-purple);color:#fff;font:700 13px/1.3 var(--rp-sans);font-style:normal}
 #rp-site .rp-level a {color:var(--rp-purple);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+html:not([lang^="en"]) #rp-site .rp-lede-en {display:none}
+@media(max-width:700px) {
+  #rp-site .rp-case-link,#rp-site .rp-diagram-link {display:inline-flex;align-items:center;min-height:40px}
+  #rp-site .rp-card-actions {gap:4px 20px}
+}
