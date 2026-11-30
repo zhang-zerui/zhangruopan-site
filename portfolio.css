@@ -458,3 +458,15 @@ html[lang^="en"] #rp-site .v-en {display:inline}
 #rp-site .rp-footer-status {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;margin-top:12px;font:500 15px/1.4 var(--rp-sans);color:var(--rp-muted)}
 #rp-site .rp-footer-cta {display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px 0 6px}
 #rp-site .rp-footer .rp-btn:hover {text-decoration:none}
+
+/* 作品卡片：项目名 + 公司/时间 + 一个大数字 + 一行说明 */
+#rp-site .rp-card-text h3 {font:600 20px/1.35 var(--rp-sans);letter-spacing:-.01em;text-transform:none}
+#rp-site .rp-card-text .rp-card-co {margin-top:4px;font:400 14px/1.45 var(--rp-sans);color:var(--rp-muted)}
+#rp-site .rp-card-text .rp-card-metric {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:12px;font-size:inherit}
+#rp-site .rp-card-metric strong {font:600 38px/1.05 var(--rp-sans);letter-spacing:-.025em;color:var(--rp-purple)}
+#rp-site .rp-card-metric>span {font:500 15px/1.4 var(--rp-sans);color:var(--rp-fg)}
+#rp-site .rp-card-text .rp-card-line {margin-top:6px;font:400 15px/1.5 var(--rp-sans);color:var(--rp-muted)}
+@media(max-width:700px) {
+  #rp-site .rp-card-text h3 {font-size:18px}
+  #rp-site .rp-card-metric strong {font-size:32px}
+}
