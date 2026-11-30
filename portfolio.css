@@ -452,3 +452,9 @@ html[lang^="en"] #rp-site .v-en {display:inline}
   #rp-site .rp-footer {padding-bottom:104px}
   #rp-site .rp-detail,#rp-site .rp-text-page {padding-bottom:110px}
 }
+
+/* 联系区：到岗状态 + 下载简历 */
+#rp-site .rp-footer {padding-top:48px}
+#rp-site .rp-footer-status {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;margin-top:12px;font:500 15px/1.4 var(--rp-sans);color:var(--rp-muted)}
+#rp-site .rp-footer-cta {display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px 0 6px}
+#rp-site .rp-footer .rp-btn:hover {text-decoration:none}
