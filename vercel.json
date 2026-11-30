@@ -27,6 +27,15 @@
           "value": "DENY"
         }
       ]
+    },
+    {
+      "source": "/zhangruopan-cv.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Zhangruopan_AI_PM_15975386509.pdf\"; filename*=UTF-8''%E5%BC%A0%E8%8B%A5%E7%A3%90_AI%E4%BA%A7%E5%93%81%E7%BB%8F%E7%90%86_15975386509.pdf"
+        }
+      ]
     }
   ]
 }
