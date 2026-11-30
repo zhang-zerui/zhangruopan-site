@@ -38,3 +38,10 @@ npm --prefix demos run build
 ## 内容口径
 
 网站上的履历、数字和时间都以最新版简历（`zhangruopan-cv.pdf`）为准。
+
+## 桌宠对话（DeepSeek）
+
+- 接口：`api/chat.js`（Vercel Serverless Function），前端桌宠 POST `/api/chat`，流式返回纯文本。
+- 人设、边界和知识包在 `api/_knowledge.js`，关于本人的事实只写简历和网站上已确认的内容；更新简历后同步改这里。
+- 需要在 Vercel 项目的环境变量里配置 `DEEPSEEK_API_KEY`（可选 `DEEPSEEK_MODEL`，默认 `deepseek-chat`）。没有配置或接口出错时，桌宠自动回退到内置回答。
+- 只允许本站域名调用，按 IP 简单限流；不记录、不存储任何对话内容。
