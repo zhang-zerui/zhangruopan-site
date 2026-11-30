@@ -191,6 +191,29 @@
       window.scrollTo({top:0,behavior:'instant'});
     }
   }
+
+  const receipt = byId('rp-receipt');
+  const receiptToggle = byId('rp-receipt-toggle');
+  function setReceipt(open) {
+    if (open) {
+      const now = new Date();
+      const pad = number => String(number).padStart(2, '0');
+      const stamp = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+      const time = receipt.querySelector('[data-receipt-time]');
+      time.textContent = stamp;
+      time.dateTime = now.toISOString();
+    }
+    receipt.hidden = !open;
+    receiptToggle.setAttribute('aria-expanded', String(open));
+  }
+  receiptToggle.addEventListener('click', () => setReceipt(receipt.hidden));
+  receipt.querySelector('[data-receipt-close]').addEventListener('click', () => { setReceipt(false); receiptToggle.focus(); });
+  document.addEventListener('click', event => {
+    if (!receipt.hidden && !receipt.contains(event.target) && !receiptToggle.contains(event.target)) setReceipt(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !receipt.hidden) { setReceipt(false); receiptToggle.focus(); }
+  });
   enter.addEventListener('click', () => setShopInterior(true, true));
   exit.addEventListener('click', () => setShopInterior(false, true));
 
