@@ -438,7 +438,6 @@ html[lang^="en"] #rp-site .v-en {display:inline}
   .rp-arch-results b {font-size:22px}
   #rp-site .rp-arch-results {gap:12px 24px}
 }
-#rp-site .rp-detail h1+.rp-arch,#rp-site .rp-detail .rp-case-link+.rp-arch {margin-top:36px}
 
 /* 桌宠：气泡边框改金色；手机端缩小、固定在角落、不再遮挡正文 */
 .pet-bubble {border-color:color-mix(in srgb,#f2b45a 38%,transparent)!important}
@@ -494,3 +493,10 @@ html[lang^="en"] #rp-site .v-en {display:inline}
   #rp-site .rp-editor-row>div>p,#rp-site .rp-job>p:not(.rp-micro) {font-size:16px}
   #rp-site .rp-list-row {font-size:16px}
 }
+#rp-site .rp-detail h1+.rp-arch,#rp-site .rp-detail .rp-case-link+.rp-arch {margin-top:36px}
+
+/* 门口包裹：发往东南亚 5 国的面单 */
+.rp-parcel-tag {position:absolute;left:53.8%;top:74%;transform:translate(-50%,-50%) rotate(2deg);display:flex;flex-direction:column;align-items:center;padding:.25cqw .9cqw .35cqw;border-radius:.5cqw;background:#fffdf4;color:#3a2f22;border:.2cqw solid #b98a52;box-shadow:0 .4cqw 1cqw #2a1f0f40}
+.rp-parcel-tag::after {content:"";position:absolute;left:50%;top:100%;width:.2cqw;height:2.6cqw;background:#b98a52}
+.rp-parcel-tag b {font:700 1.75cqw/1.2 var(--rp-sans);white-space:nowrap}
+.rp-parcel-tag small {font:600 1.3cqw/1.2 ui-monospace,Menlo,monospace;letter-spacing:0;white-space:nowrap;color:#7a5a32}

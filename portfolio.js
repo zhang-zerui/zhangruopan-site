@@ -138,14 +138,25 @@
   function describeSeason() {
     const season = seasons[storefront.dataset.season];
     shopArt.alt = inEnglish()
-      ? 'A storefront in the Shenzhen hills in ' + season[1] + ', with World Mall painted in cursive above the entrance.'
-      : '深圳山脚的' + season[0] + '店面，招牌上用英文连笔写着 World Mall';
+      ? 'A storefront in the Shenzhen hills in ' + season[1] + ', with a World Mall sign' + (storefront.dataset.season === 'fall' ? ' and parcels bound for Southeast Asia by the door.' : '.')
+      : '深圳山脚的' + season[0] + '店面，招牌写着 World Mall' + (storefront.dataset.season === 'fall' ? '，门口堆着发往东南亚的包裹' : '');
   }
+  // 秋天有白天 / 夜晚两版带包裹的店面，跟随明暗主题切换
+  function shopSource(season) {
+    if (season !== 'fall') return './assets/store-' + season + '.webp';
+    return './assets/store-fall-' + (root.dataset.theme === 'dark' ? 'night-parcels' : 'parcels') + '.webp';
+  }
+  function syncShopArt() {
+    const next = shopSource(storefront.dataset.season);
+    if (!shopArt.src.endsWith(next.slice(1))) shopArt.src = next;
+  }
+  syncShopArt();
+  new MutationObserver(syncShopArt).observe(root, {attributes:true, attributeFilter:['data-theme']});
   one('.rp-seasons').addEventListener('change', event => {
     const season = event.target.value;
     if (!Object.hasOwn(seasons, season)) return;
     storefront.dataset.season = season;
-    shopArt.src = './assets/store-' + season + '.webp';
+    shopArt.src = shopSource(season);
     describeSeason();
   });
   const shimmer = one('.rp-scene-shimmer');
