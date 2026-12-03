@@ -15,6 +15,15 @@ namespace RuopanDemo {
     return {title, nodes, rows: rows || nodes.map(node => [node.id]),
       edges: edges || nodes.slice(1).map((node,i) => [nodes[i].id,node.id])};
   }
+  /** Standalone, deployed demos that live outside this page (opened in a new tab). */
+  export interface LiveDemo { id: string; badge: Words; title: Words; question: Words; action: Words; href: string; source: Words; sourceHref: string }
+  export const liveDemos: LiveDemo[] = [
+    {id:'pnl', badge:['可运行原型 · 模拟数据（Synthetic Demo）','Working prototype · synthetic data'],
+      title:['跨平台 SKU 利润体检','Cross-platform SKU profit check'],
+      question:['Amazon 后台显示赚钱，合上 TikTok 达人佣金和退货后，这个 SKU 还赚吗？','Amazon says this SKU is profitable. After TikTok affiliate fees and returns, is it still?'],
+      action:['打开在线看板','Open the live dashboard'], href:'https://sku.zhangruopan.top',
+      source:['查看代码','View the code'], sourceHref:'https://github.com/zhang-zerui/ecom-agent-skills/tree/feat/sku-pnl-guard'}
+  ];
   export const studies: Study[] = [
     {id:'ads', project:'project-ads', title:['广告与库存联合决策 Agent','Ad spend & sellable stock'],
       question:['投放回报很好，什么时候仍要拦住加预算建议？','When should strong ad returns still hold back a budget recommendation?'],

@@ -23,6 +23,7 @@ html[data-theme="dark"] #rp-site .dx-page {
 #rp-site .dx-hub-body h2 a:hover {color:var(--rp-purple)}
 #rp-site .dx-hub-body p {font:400 16px/1.6 var(--rp-serif);color:var(--rp-muted);margin-top:9px}
 #rp-site .dx-hub-card>.dx-entry {margin-top:auto}
+#rp-site .dx-hub-links {margin-top:auto;display:flex;flex-wrap:wrap;gap:10px 22px}
 #rp-site .dx-motif {width:clamp(50px,6.2vw,82px);flex:none;color:var(--rp-purple);background:var(--rp-wash);border-radius:8px}
 #rp-site .dx-tabs {display:flex;flex-wrap:wrap;gap:8px 20px;border-bottom:1px solid var(--rp-edge);margin-bottom:22px}
 #rp-site .dx-tabs button {padding:9px 2px 11px;border-bottom:2px solid transparent;font:500 16px/1.4 var(--rp-serif);color:var(--rp-muted)}

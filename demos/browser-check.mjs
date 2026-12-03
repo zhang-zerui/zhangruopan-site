@@ -24,7 +24,7 @@ try {
     page.on('pageerror',error=>failures.push(error.message));
     await page.goto(site.href+'#demos');
     await page.locator('.dx-hub-card').first().waitFor();
-    assert.equal(await page.locator('.dx-hub-card .dx-badge').count(),4);
+    assert.equal(await page.locator('.dx-hub-card .dx-badge').count(),5);
     await checkWidth(page,'index',width);
     await page.getByRole('link',{name:'试跑规则并核对原单'}).click();
     await page.getByRole('button',{name:'转译并试跑'}).waitFor();

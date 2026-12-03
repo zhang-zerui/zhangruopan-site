@@ -18,6 +18,8 @@ test('four deep links, two rule views, connected graphs and visible labels', () 
   const html = read('index.html');
   assert.equal(demo.studies.length, 4);
   assert.equal(demo.studies.flatMap(s => s.graphs).length, 5);
+  assert.equal(demo.liveDemos.length, 1);
+  for (const d of demo.liveDemos) assert.ok(d.href.startsWith('https://') && d.sourceHref.startsWith('https://github.com/'));
   for (const s of demo.studies) {
     assert.ok(html.includes('id="demo-' + s.id + '" data-view'));
     assert.ok(html.includes('href="#demo-' + s.id + '?tab=prototype"'));

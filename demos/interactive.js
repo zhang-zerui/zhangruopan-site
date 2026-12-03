@@ -10,6 +10,13 @@ var RuopanDemo;
         return { title, nodes, rows: rows || nodes.map(node => [node.id]),
             edges: edges || nodes.slice(1).map((node, i) => [nodes[i].id, node.id]) };
     }
+    RuopanDemo.liveDemos = [
+        { id: 'pnl', badge: ['可运行原型 · 模拟数据（Synthetic Demo）', 'Working prototype · synthetic data'],
+            title: ['跨平台 SKU 利润体检', 'Cross-platform SKU profit check'],
+            question: ['Amazon 后台显示赚钱，合上 TikTok 达人佣金和退货后，这个 SKU 还赚吗？', 'Amazon says this SKU is profitable. After TikTok affiliate fees and returns, is it still?'],
+            action: ['打开在线看板', 'Open the live dashboard'], href: 'https://sku.zhangruopan.top',
+            source: ['查看代码', 'View the code'], sourceHref: 'https://github.com/zhang-zerui/ecom-agent-skills/tree/feat/sku-pnl-guard' }
+    ];
     RuopanDemo.studies = [
         { id: 'ads', project: 'project-ads', title: ['广告与库存联合决策 Agent', 'Ad spend & sellable stock'],
             question: ['投放回报很好，什么时候仍要拦住加预算建议？', 'When should strong ad returns still hold back a budget recommendation?'],
@@ -762,25 +769,46 @@ var RuopanDemo;
                     React.createElement("path", { d: "M8 11h48v27H30l-10 9v-9H8zm18 12h15" }),
                     React.createElement("rect", { x: "50", y: "31", width: "33", height: "18", rx: "3" }),
                     React.createElement("path", { d: "M56 31V21h20v10m-19 13h18v12H57zm4 5h9" })) :
-                    React.createElement(React.Fragment, null,
-                        React.createElement("path", { d: "M18 6h35l9 9v37H18zm35 0v10h9M25 22h28m-28 8h18m-18 8h12" }),
-                        React.createElement("circle", { cx: "62", cy: "39", r: "11" }),
-                        React.createElement("path", { d: "m70 47 10 9m-23-18 4 4 6-8" })));
+                    id === 'pnl' ? React.createElement(React.Fragment, null,
+                        React.createElement("path", { d: "M7 54h78M12 54V14h10v40m4-40h10v14m4-14v28h10V28m4 14v12h10V42m4 12V20h10v34" }),
+                        React.createElement("path", { d: "m60 10 8 8m0-8-8 8" })) :
+                        React.createElement(React.Fragment, null,
+                            React.createElement("path", { d: "M18 6h35l9 9v37H18zm35 0v10h9M25 22h28m-28 8h18m-18 8h12" }),
+                            React.createElement("circle", { cx: "62", cy: "39", r: "11" }),
+                            React.createElement("path", { d: "m70 47 10 9m-23-18 4 4 6-8" })));
     }
     function Hub() {
         const t = RuopanDemo.useWords();
-        return React.createElement("div", { className: "dx-hub-list" }, RuopanDemo.studies.map(s => React.createElement("article", { className: "dx-hub-card", key: s.id },
-            React.createElement(RuopanDemo.Badge, null),
-            React.createElement("div", { className: "dx-hub-body" },
-                React.createElement("div", null,
-                    React.createElement("h2", null,
-                        React.createElement("a", { href: '#demo-' + s.id }, t(...s.title))),
-                    React.createElement("p", null, t(...s.question))),
-                React.createElement(Motif, { id: s.id })),
-            React.createElement("a", { className: "dx-entry", href: '#demo-' + s.id + '?tab=prototype' },
-                t(...s.action),
-                " ",
-                React.createElement("span", { "aria-hidden": "true" }, "\u2197")))));
+        return React.createElement("div", { className: "dx-hub-list" },
+            RuopanDemo.studies.map(s => React.createElement("article", { className: "dx-hub-card", key: s.id },
+                React.createElement(RuopanDemo.Badge, null),
+                React.createElement("div", { className: "dx-hub-body" },
+                    React.createElement("div", null,
+                        React.createElement("h2", null,
+                            React.createElement("a", { href: '#demo-' + s.id }, t(...s.title))),
+                        React.createElement("p", null, t(...s.question))),
+                    React.createElement(Motif, { id: s.id })),
+                React.createElement("a", { className: "dx-entry", href: '#demo-' + s.id + '?tab=prototype' },
+                    t(...s.action),
+                    " ",
+                    React.createElement("span", { "aria-hidden": "true" }, "\u2197")))),
+            RuopanDemo.liveDemos.map(d => React.createElement("article", { className: "dx-hub-card dx-hub-live", key: d.id },
+                React.createElement("span", { className: "dx-badge" }, t(...d.badge)),
+                React.createElement("div", { className: "dx-hub-body" },
+                    React.createElement("div", null,
+                        React.createElement("h2", null,
+                            React.createElement("a", { href: d.href, target: "_blank", rel: "noopener" }, t(...d.title))),
+                        React.createElement("p", null, t(...d.question))),
+                    React.createElement(Motif, { id: d.id })),
+                React.createElement("p", { className: "dx-hub-links" },
+                    React.createElement("a", { className: "dx-entry", href: d.href, target: "_blank", rel: "noopener" },
+                        t(...d.action),
+                        " ",
+                        React.createElement("span", { "aria-hidden": "true" }, "\u2197")),
+                    React.createElement("a", { className: "dx-entry", href: d.sourceHref, target: "_blank", rel: "noopener" },
+                        t(...d.source),
+                        " ",
+                        React.createElement("span", { "aria-hidden": "true" }, "\u2197"))))));
     }
     function CaseView({ study, initialTab }) {
         const t = RuopanDemo.useWords();
