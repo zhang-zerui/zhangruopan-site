@@ -1,7 +1,7 @@
 namespace RuopanDemo {
   export const Locale=React.createContext<Language>('zh');
   export function useWords(){const lang=React.useContext(Locale);return (zh:string,en:string)=>lang==='zh'?zh:en;}
-  export function Badge(){return <span className="dx-badge">{badge}</span>;}
+  export function Badge(){const t=useWords();return <span className="dx-badge">{t(...badge)}</span>;}
   export function Status({tone,children}:{tone:Tone;children:React.ReactNode}) {return <span className={'dx-status dx-'+tone}><i aria-hidden="true"/>{children}</span>;}
   export function Panel({title,children}:{title:string;children:React.ReactNode}) {return <section className="dx-panel"><h3>{title}</h3>{children}</section>;}
   export function Modal({title,children,close}:{title:string;children:React.ReactNode;close:()=>void}) {

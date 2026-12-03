@@ -5,7 +5,7 @@ namespace RuopanDemo {
   export interface ArchNode { id: string; kind: Kind; label: Words; note: Words }
   export interface Graph { title: Words; rows: string[][]; edges: [string,string][]; nodes: ArchNode[] }
   export interface Study { id: string; title: Words; question: Words; action: Words; project: string; graphs: Graph[] }
-  export const badge = '脱敏逻辑复原 · 模拟演示数据（Synthetic Demo）';
+  export const badge: Words = ['脱敏逻辑复原 · 模拟演示数据','Desensitised logic · synthetic demo data'];
   export const roles: Record<Kind, Words> = {
     source: ['数据来源','Source'], rule: ['确定性规则','Rule'], model: ['模型','Model'], human: ['人工','Human']
   };
@@ -18,7 +18,7 @@ namespace RuopanDemo {
   /** Standalone, deployed demos that live outside this page (opened in a new tab). */
   export interface LiveDemo { id: string; badge: Words; title: Words; question: Words; action: Words; href: string; source: Words; sourceHref: string }
   export const liveDemos: LiveDemo[] = [
-    {id:'pnl', badge:['可运行原型 · 模拟数据（Synthetic Demo）','Working prototype · synthetic data'],
+    {id:'pnl', badge:['可运行原型 · 模拟数据','Working prototype · synthetic data'],
       title:['跨平台 SKU 利润体检','Cross-platform SKU profit check'],
       question:['Amazon 后台显示赚钱，合上 TikTok 达人佣金和退货后，这个 SKU 还赚吗？','Amazon says this SKU is profitable. After TikTok affiliate fees and returns, is it still?'],
       action:['打开在线看板','Open the live dashboard'], href:'https://sku.zhangruopan.top',

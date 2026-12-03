@@ -37,8 +37,8 @@ test('four deep links, two rule views, connected graphs and visible labels', () 
       }
     }
   }
-  // The page's static badge is split into zh/en spans (6f76f4b); the cards keep the zh wording plus "(Synthetic Demo)".
-  assert.ok(html.includes('<span class="v-zh" lang="zh-CN">' + demo.badge.split('（')[0] + '</span>'));
+  // Cards and the page's static badge must say the same thing in both languages.
+  assert.ok(html.includes('<span class="v-zh" lang="zh-CN">' + demo.badge[0] + '</span><span class="v-en" lang="en">' + demo.badge[1] + '</span>'));
 });
 
 test('period returns weight by spend for both platforms; zero spend has no ratio', () => {

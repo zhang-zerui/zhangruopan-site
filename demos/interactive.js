@@ -1,7 +1,7 @@
 "use strict";
 var RuopanDemo;
 (function (RuopanDemo) {
-    RuopanDemo.badge = '脱敏逻辑复原 · 模拟演示数据（Synthetic Demo）';
+    RuopanDemo.badge = ['脱敏逻辑复原 · 模拟演示数据', 'Desensitised logic · synthetic demo data'];
     RuopanDemo.roles = {
         source: ['数据来源', 'Source'], rule: ['确定性规则', 'Rule'], model: ['模型', 'Model'], human: ['人工', 'Human']
     };
@@ -11,7 +11,7 @@ var RuopanDemo;
             edges: edges || nodes.slice(1).map((node, i) => [nodes[i].id, node.id]) };
     }
     RuopanDemo.liveDemos = [
-        { id: 'pnl', badge: ['可运行原型 · 模拟数据（Synthetic Demo）', 'Working prototype · synthetic data'],
+        { id: 'pnl', badge: ['可运行原型 · 模拟数据', 'Working prototype · synthetic data'],
             title: ['跨平台 SKU 利润体检', 'Cross-platform SKU profit check'],
             question: ['Amazon 后台显示赚钱，合上 TikTok 达人佣金和退货后，这个 SKU 还赚吗？', 'Amazon says this SKU is profitable. After TikTok affiliate fees and returns, is it still?'],
             action: ['打开在线看板', 'Open the live dashboard'], href: 'https://sku.zhangruopan.top',
@@ -250,7 +250,7 @@ var RuopanDemo;
     RuopanDemo.Locale = React.createContext('zh');
     function useWords() { const lang = React.useContext(RuopanDemo.Locale); return (zh, en) => lang === 'zh' ? zh : en; }
     RuopanDemo.useWords = useWords;
-    function Badge() { return React.createElement("span", { className: "dx-badge" }, RuopanDemo.badge); }
+    function Badge() { const t = useWords(); return React.createElement("span", { className: "dx-badge" }, t(...RuopanDemo.badge)); }
     RuopanDemo.Badge = Badge;
     function Status({ tone, children }) { return React.createElement("span", { className: 'dx-status dx-' + tone },
         React.createElement("i", { "aria-hidden": "true" }),
