@@ -1,7 +1,7 @@
 "use strict";
 var RuopanDemo;
 (function (RuopanDemo) {
-    RuopanDemo.badge = ['脱敏逻辑复原 · 模拟演示数据', 'Desensitised logic · synthetic demo data'];
+    RuopanDemo.badge = ['项目原理演示 · 模拟数据', 'Project walkthrough · synthetic data'];
     RuopanDemo.roles = {
         source: ['数据来源', 'Source'], rule: ['确定性规则', 'Rule'], model: ['模型', 'Model'], human: ['人工', 'Human']
     };
@@ -18,18 +18,57 @@ var RuopanDemo;
             source: ['查看代码', 'View the code'], sourceHref: 'https://github.com/zhang-zerui/ecom-agent-skills/tree/feat/sku-pnl-guard' }
     ];
     RuopanDemo.studies = [
-        { id: 'ads', project: 'project-ads', title: ['广告与库存联合决策 Agent', 'Ad spend & sellable stock'],
-            question: ['投放回报很好，什么时候仍要拦住加预算建议？', 'When should strong ad returns still hold back a budget recommendation?'],
-            action: ['切换三种库存与归因状态', 'Compare three decision scenarios'], graphs: [graph(['决策链路', 'Decision path'], [
-                    n('sources', 'source', '广告平台与 ERP 只读数据', 'Ad platforms & read-only ERP', '按店铺、站点、币种和归因口径取数。账面在库量与可售量分开保存。', 'Scope inputs by shop, site, currency and attribution. Keep on-hand and sellable units separate.'),
-                    n('readiness', 'rule', '数据就绪与组合 SKU 映射', 'Freshness & bundle mapping', '检查两期同步水位和 T+1 回刷窗口。每个组合 SKU 必须映射到本站点的可售组件。', 'Check both sync watermarks and the T+1 revision window. A bundle needs a verified mapping to sellable components at this site.'),
-                    n('query', 'rule', '固定 SQL / API · 两期汇总', 'Fixed SQL / API · period totals', '模板锁定过滤条件和分母，避免 Text-to-SQL 改写口径。TikTok 按期汇总归因收入÷花费；Shopee 按站点单列 ROAS。', 'Fixed queries preserve filters and denominators. TikTok divides period revenue by period spend. Shopee uses its own site-level ROAS.'),
-                    n('grade', 'rule', '工程置信度 · 高 / 中 / 低', 'Engineering confidence', '同步、回刷期与库存核验直接决定评级。这里的高、中、低来自工程规则，不是模型自评。', 'Freshness, the revision window and inventory checks set the grade. The model cannot raise it.'),
-                    n('stock', 'rule', '可售库存 · 建议层拦截', 'Sellable stock · advice gate', '可售量不足或映射缺失时，隐藏加预算动作。系统提供建议，预算执行权仍由运营持有。', 'Low or unverified sellable stock removes the increase action. The operator retains budget execution authority.'),
-                    n('gateway', 'model', '多模型网关 · 归因解释', 'Model gateway · explanation', '模型只接收已核准的指标、等级和允许的建议类型，负责组织解释。模型异常时仍可读原始规则结果。', 'Models receive verified totals, grade and allowed actions. The rule result remains available if explanation generation fails.'),
-                    n('owner', 'human', '人工执行与绕过留痕', 'Human execution & audit', '采纳与实际调整分开记录。绕过写入周复盘记录，保留站点、SKU 和原因，供运营与 IT 核对。', 'Adoption and execution are distinct. A bypass records the site, SKU and reason for weekly operations and IT review.')
+        { id: "aigc", project: "project-aigc", title: ["多模态内容生产工作流", "Multimodal content workflow"],
+            question: ["切换商品图的审核结果，看看哪些区域需要重绘。", "Change the review result to see which parts need redrawing."],
+            action: ["试试局部重绘", "Try a local correction"], graphs: [graph(["从试稿到成图", "From draft to approved image"], [
+                    n("aigc0", "model", "FLUX 试稿", "FLUX drafts", "验证场景氛围", "Explore scenes and lighting."),
+                    n("aigc1", "human", "选定构图", "Selection", "美工挑选方案", "A designer picks a composition."),
+                    n("aigc2", "model", "Seedream 精修", "Refinement", "只精修选定稿", "Seedream refines the selection."),
+                    n("aigc3", "model", "核对商品参数", "Spec check", "模型核对颜色、接口和配件", "Check the color, ports and accessories."),
+                    n("aigc4", "model", "局部重绘", "Local edit", "有误时只修改对应区域", "Redraw only mismatched areas."),
+                    n("aigc5", "human", "人工核验", "Review", "美工和运营共同确认", "Design and operations review the result.")
                 ])] },
-        { id: 'rules', project: 'project-notifications', title: ['ERP 对话式规则与 Dify 管控台', 'Conversational ERP rules & Dify controls'],
+        { id: "ads", project: "project-ads", title: ["广告与库存决策 Agent 及 AI 应用平台", "Ad and inventory decision agent and AI application platform"],
+            question: ["投放回报很好，什么时候仍要拦住加预算建议？", "When should a budget increase be blocked despite strong returns?"],
+            action: ["切换三种库存与归因状态", "Compare three decision scenarios"], graphs: [graph(["从运营提问到库存核验", "From a question to a stock check"], [
+                    n("ads0", "model", "理解问题", "Interpret", "识别运营的分析意图", "Identify the operator’s question."),
+                    n("ads1", "rule", "校验权限", "Permissions", "按 ERP 权限校验工具调用", "Check ERP permissions for the tool."),
+                    n("ads2", "source", "固定取数", "Source data", "通过固定 SQL 和 API 取数", "Use fixed SQL queries and APIs."),
+                    n("ads3", "rule", "计算指标", "Calculate", "程序计算，关键数字可回查", "Code calculates traceable metrics."),
+                    n("ads4", "model", "分析与建议", "Analyze", "解释变化，拟定建议", "Explain changes and draft advice."),
+                    n("ads5", "rule", "核准库存", "Stock check", "库存未核准，拦截加投建议", "Block increases if stock is unverified.")
+                ]), graph(['应用平台与评测', 'Platform and evaluation'], [
+                    n('tools', 'rule', 'Agent、Workflow 与 MCP 工具管理', 'Agents, workflows and MCP tools', '统一管理应用和工具，按 ERP 权限核验工具调用。', 'Manage applications and tools centrally and check calls against ERP permissions.'),
+                    n('version', 'rule', '版本管理与回归', 'Versions and regression', '用同一组 ROAS 下降案例对比新旧版本。', 'Compare both versions on the same set of ROAS declines.'),
+                    n('trace', 'source', 'Trace / Span 分段定位', 'Trace and span inspection', '依次检查取数、平台处理、模型执行和结果校验。', 'Inspect retrieval, platform processing, model execution and output checks.'),
+                    n('feedback', 'human', '查看成本与反馈', 'Costs and feedback', '结合 Token 成本监控和用户反馈查看版本表现。', 'Review version performance alongside token costs and user feedback.')
+                ])] },
+        { id: "character", project: "project-character", title: ["AI 角色互动与语音包商业化", "AI character interaction and voice pack monetization"],
+            question: ["角色忘了约定，问题出在记忆召回还是人设约束？", "The character forgot a promise. Is it a retrieval problem or a persona problem?"],
+            action: ["对比三种角色回复", "Compare three replies"], graphs: [graph(["角色如何记住共同经历", "How a character recalls shared experiences"], [
+                    n("character0", "human", "设定角色", "Character card", "明确身份、口吻与关系", "Set identity, voice and relationship."),
+                    n("character1", "source", "写入记忆", "Memory store", "保存世界观、剧情与关系", "Store the world, plot and relationships."),
+                    n("character2", "source", "RAG 召回", "Retrieval", "根据当前对话查找相关记忆", "Retrieve memories relevant to this turn."),
+                    n("character3", "rule", "注入上下文", "Context", "把记忆和角色约束放入当轮上下文", "Combine memory and persona constraints."),
+                    n("character4", "model", "生成回复", "Response", "按角色口吻和知识边界作答", "Reply in character, within known facts."),
+                    n("character5", "human", "复盘出戏", "Review", "核对召回记录和人设约束", "Check retrieval and prompt constraints.")
+                ]), graph(['语音包商业化', 'Voice packs'], [
+                    n('sku', 'human', '语音包 SKU 设计', 'Voice pack SKUs', '为角色语音包设计可供购买的商品单元。', 'Define the voice packs a user can buy.'),
+                    n('price', 'human', '制定定价', 'Set prices', '为语音包制定价格。此处不展示具体售价。', 'Set prices for each pack. Specific prices are not shown.'),
+                    n('buy', 'human', '规划购买流程', 'Plan the purchase flow', '梳理用户从选择语音包到完成购买的操作。', 'Map the steps from choosing a voice pack to completing the purchase.')
+                ])] },
+        { id: "story", project: "project-story", title: ["剧情节奏控制与 AI 续写", "Story pacing and AI continuation"],
+            question: ["给同一段上文换一个节拍，下一段会怎么写？", "How does the same opening change when you choose a different beat?"],
+            action: ["切换五种剧情节奏", "Try all five story beats"], graphs: [graph(["创作者如何控制下一段", "How a writer directs the next paragraph"], [
+                    n("story0", "source", "已有剧情", "Story so far", "保留上文和人物关系", "Keep prior events and relationships."),
+                    n("story1", "human", "设定节奏", "Choose a beat", "选择铺垫、冲突、反转、高潮或留白", "Set up, build conflict, twist, peak or pause."),
+                    n("story2", "rule", "生成策略", "Generation policy", "模型路由、失败重试与降级", "Route the task and handle failures."),
+                    n("story3", "model", "结合上文续写", "Continuation", "按照设定的节奏续写", "Continue in context at the chosen pace.")
+                ])] }
+    ];
+    // Extra prototypes illustrate concepts without attributing them to any employer.
+    RuopanDemo.prototypes = [
+        { id: 'rules', project: 'demos', title: ['ERP 对话式规则与 Dify 管控台', 'Conversational ERP rules & Dify controls'],
             question: ['一句话催付款，怎样避免催到已经付清的单？', 'How do you prevent a reminder after the final payment clears?'],
             action: ['试跑规则并核对原单', 'Dry-run a rule against its documents'], graphs: [
                 graph(['NL2Rule 规则链路', 'NL2Rule pipeline'], [
@@ -53,7 +92,7 @@ var RuopanDemo;
                     n('assert', 'rule', 'PRD 断言与 Mock 快照回归', 'Assertions & mock snapshots', '用原问题核对工具可见性、拒绝原因与输出字段。一键回归使用固定模拟快照。', 'Replay a fixed mock snapshot against PRD assertions for tool visibility, denials and output fields.')
                 ], [['org'], ['org-grants'], ['auth'], ['mcp', 'image'], ['ops', 'dev'], ['assert']], [['org', 'org-grants'], ['org-grants', 'auth'], ['auth', 'mcp'], ['auth', 'image'], ['mcp', 'ops'], ['image', 'ops'], ['mcp', 'dev'], ['image', 'dev'], ['dev', 'assert']])
             ] },
-        { id: 'support', project: 'project-support', title: ['Shopee 硬件客服与售后 Agent', 'Shopee hardware support'],
+        { id: 'support', project: 'demos', title: ['硬件客服与售后 Agent', 'Hardware support agent'],
             question: ['买家突然要求退款时，正在进行的排障会怎样？', 'What happens when a refund request interrupts troubleshooting?'],
             action: ['运行三段买家对话', 'Play three buyer conversations'], graphs: [graph(['售后消息链路', 'After-sales workflow'], [
                     n('shops', 'source', 'Shopee Chat API · 分店授权', 'Shopee Chat API · per shop', '多品牌多店铺各自持有 shop_id OAuth 授权和会话空间，避免串店查单和凭据混用。', 'Each shop has its own OAuth grant and conversation scope to avoid cross-shop lookups or credential reuse.'),
@@ -65,7 +104,7 @@ var RuopanDemo;
                     n('kb', 'source', '问题 × 机型知识与术语', 'Issue × model & glossary', '检索先限定问题和机型，出稿前再核对当地术语、图示和步骤。', 'Filter by issue and model, then check local terms, illustrations and instructions before release.'),
                     n('reply', 'human', 'Copilot 草稿 / 标准自动回复', 'Copilot draft / standard reply', '只有已验证的高频标准问题自动回复，证据不足或触发红线时仅供人工参考。', 'Verified routine questions may receive an automatic answer. Uncertain or sensitive cases produce a staff-only draft.')
                 ], [['shops'], ['redis'], ['guard'], ['state'], ['identify'], ['orders', 'kb'], ['reply']], [['shops', 'redis'], ['redis', 'guard'], ['guard', 'state'], ['state', 'identify'], ['identify', 'orders'], ['identify', 'kb'], ['orders', 'reply'], ['kb', 'reply']])] },
-        { id: 'documents', project: 'project-docs', title: ['多模态物流单据与人工复核', 'Multimodal freight document review'],
+        { id: 'documents', project: 'demos', title: ['多模态物流单据与人工复核', 'Multimodal freight document review'],
             question: ['模型读错一位箱号，谁能在写入前发现？', 'How do you catch a one-digit container error before writing it back?'],
             action: ['对照提单修正并放行', 'Reconcile a bill and release the write'], graphs: [graph(['单据解析与复核', 'Document review path'], [
                     n('paper', 'source', '多版式提单与托书', 'Bills & booking forms', '印章、歪斜、跨页和不同客户的版式会改变字段位置，输入保留原图坐标。', 'Stamps, skew, page breaks and customer layouts move fields. Keep source coordinates.'),
@@ -406,7 +445,7 @@ var RuopanDemo;
                         React.createElement("label", { className: "dx-labelrow" },
                             t('渠道与口径', 'Channel & metric'),
                             React.createElement("select", { value: channel, onChange: e => setChannel(e.target.value) }, Object.entries(RuopanDemo.channelLabels).map(([key, label]) => React.createElement("option", { key: key, value: key }, key === 'shopee' ? label + t('（口径示例）', ' (metric example)') : label)))),
-                        !isTikTok && React.createElement("p", { className: "dx-muted" }, t('Shopee 项目范围是站点 ROAS 复盘的需求与口径梳理。下表使用模拟数据。', 'The Shopee work defined requirements and metrics for site-level ROAS reviews. The table uses synthetic data.')),
+                        !isTikTok && React.createElement("p", { className: "dx-muted" }, t('这里用 Shopee 模拟数据演示站点 ROAS 复盘，结果仅用于说明计算口径。', 'This example uses synthetic Shopee data to illustrate how site-level ROAS is calculated.')),
                         React.createElement("p", { className: "dx-id" },
                             s.site,
                             " \u00B7 ",
@@ -755,60 +794,171 @@ var RuopanDemo;
 })(RuopanDemo || (RuopanDemo = {}));
 var RuopanDemo;
 (function (RuopanDemo) {
+    /** Illustrations of the decisions in the case studies, using fixed examples throughout. */
+    function ImageReview() {
+        const t = RuopanDemo.useWords();
+        const [issue, setIssue] = React.useState(1);
+        const [fixed, fix] = React.useState(false);
+        const [approved, approve] = React.useState(false);
+        const fields = [
+            [t('颜色', 'Color'), t('浅灰', 'Light gray'), t('橙色', 'Orange')],
+            [t('充电接口', 'Charging port'), 'USB-C', 'Micro USB'],
+            [t('配件', 'Accessories'), t('含充电线', 'Cable included'), t('缺少充电线', 'Cable missing')]
+        ];
+        const ready = issue === 3 || fixed;
+        const reset = (i) => { setIssue(i); fix(false); approve(false); };
+        return React.createElement("div", { className: "dx-stack" },
+            React.createElement("div", { className: "dx-options" }, [t('颜色不符', 'Wrong color'), t('接口不符', 'Wrong port'), t('配件缺失', 'Missing cable'), t('全部一致', 'All correct')].map((label, i) => React.createElement("button", { type: "button", key: i, onClick: () => reset(i), "aria-pressed": issue === i }, label))),
+            React.createElement("div", { className: "dx-grid" },
+                React.createElement(RuopanDemo.Panel, { title: t('对照商品参数', 'Check specifications') },
+                    React.createElement("p", { className: "dx-muted" }, t('示例商品为移动电源。FLUX 试稿后，美工选定构图，Seedream 精修。', 'A sample power bank. A designer chose a FLUX draft for Seedream to refine.')),
+                    React.createElement("table", { className: "dx-table" },
+                        React.createElement("thead", null,
+                            React.createElement("tr", null, [t('检查项', 'Field'), t('商品参数', 'Spec'), t('图中所示', 'In the image')].map(x => React.createElement("th", { key: x }, x)))),
+                        React.createElement("tbody", null, fields.map(([name, expected, actual], i) => React.createElement("tr", { key: i },
+                            React.createElement("th", { scope: "row" }, name),
+                            React.createElement("td", null, expected),
+                            React.createElement("td", null,
+                                React.createElement(RuopanDemo.Status, { tone: issue === i && !fixed ? 'warn' : 'good' }, issue === i && !fixed ? actual : expected))))))),
+                React.createElement(RuopanDemo.Panel, { title: t('局部重绘与核验', 'Local correction and review') },
+                    React.createElement("div", { "aria-live": "polite" },
+                        React.createElement(RuopanDemo.Status, { tone: ready ? 'good' : 'warn' }, approved ? t('人工核验完成', 'Reviewed') : ready ? t('待人工核验', 'Ready for review') : t('发现不一致', 'Mismatch found')),
+                        React.createElement("p", null, approved ? t('美工和运营已确认，提示词、底图和成图可保存复用。', 'Design and operations approved the result. The prompt, base image and final image can be reused.') :
+                            ready ? t('颜色、接口、配件均与参数一致，交给美工和运营共同核验。', 'Color, port and accessories match. Design and operations review the result.') :
+                                t('仅重绘「' + fields[issue][0] + '」对应的区域，保留构图和其他细节。', 'Redraw only the affected area (' + fields[issue][0].toLowerCase() + '). Preserve the composition and other details.'))),
+                    React.createElement("div", { className: "dx-controls" },
+                        !ready && React.createElement("button", { className: "dx-primary", type: "button", onClick: () => fix(true) }, t('模拟局部重绘', 'Simulate local edit')),
+                        React.createElement("button", { type: "button", disabled: !ready || approved, onClick: () => approve(true) }, t('模拟双方核验通过', 'Simulate joint approval')),
+                        approved && React.createElement("button", { type: "button", onClick: () => reset(issue) }, t('重新演示', 'Reset'))),
+                    React.createElement("small", null, t('这里只模拟审核流程，不实际生成图片。', 'This simulates the review steps without generating images.')))));
+    }
+    RuopanDemo.ImageReview = ImageReview;
+    function CharacterMemory() {
+        const t = RuopanDemo.useWords();
+        const [index, select] = React.useState(0);
+        const choices = [
+            { title: t('没有召回', 'Memory missed'), reply: t('“约定？我们说过什么吗？”', '“A promise? What did we agree on?”'),
+                check: t('关键记忆没有进入上下文。先查约定是否写入，再看检索能否召回。', 'The promise never reached the context. Check that it was stored, then inspect retrieval.') },
+            { title: t('召回后仍出戏', 'Retrieved but out of character'), reply: t('“尊敬的顾客，已为您查询到周六到店的预约。”', '“Dear customer, your visit on Saturday has been confirmed.”'),
+                check: t('约定已经召回，但角色把朋友当成了顾客。检查角色卡里的关系状态和 System Prompt 的口吻约束。', 'The promise was retrieved, but the character treated a friend as a customer. Check the relationship in the character card and the tone in the system prompt.') },
+            { title: t('符合人设', 'In character'), reply: t('“记得。周六，旧书店。我会给你留个靠窗的位置。”', '“Saturday at the old bookshop. I’ll save you a seat by the window.”'),
+                check: t('回复记住了时间和地点，也符合角色与用户的关系。', 'The reply recalls the time and place in a tone appropriate for a friend.') }
+        ];
+        return React.createElement("div", { className: "dx-stack" },
+            React.createElement("div", { className: "dx-options" }, choices.map((item, i) => React.createElement("button", { key: i, type: "button", "aria-pressed": i === index, onClick: () => select(i) }, item.title))),
+            React.createElement("div", { className: "dx-grid" },
+                React.createElement(RuopanDemo.Panel, { title: t('角色卡与当轮记忆', 'Character card and context') },
+                    React.createElement("p", null, t('阿岑，旧书店的店员。你们是老朋友，他说话简短，语气亲切。', 'Cen works at an old bookshop. He is a longtime friend who speaks briefly and warmly.')),
+                    React.createElement("p", { className: "dx-muted" }, t('历史剧情 · 你们约好周六在旧书店见面。', 'History · You agreed to meet at the bookshop on Saturday.')),
+                    React.createElement(RuopanDemo.Status, { tone: index ? 'good' : 'warn' }, index ? t('已召回这段约定', 'Promise retrieved') : t('未召回这段约定', 'Promise missing'))),
+                React.createElement(RuopanDemo.Panel, { title: t('对话与排查', 'Dialogue and diagnosis') },
+                    React.createElement("p", null, t('你问他，“还记得我们的约定吗？”', 'You ask, “Remember our promise?”')),
+                    React.createElement("div", { "aria-live": "polite" },
+                        React.createElement("p", null,
+                            React.createElement("strong", null, choices[index].reply)),
+                        React.createElement("div", { className: 'dx-callout ' + (index === 2 ? 'dx-good' : 'dx-warn') }, choices[index].check)),
+                    React.createElement("small", null, t('对话为虚构示例，用于展示 OOC 排查。', 'Fictional dialogue illustrating how to diagnose character drift.')))));
+    }
+    RuopanDemo.CharacterMemory = CharacterMemory;
+    function StoryPacing() {
+        const t = RuopanDemo.useWords();
+        const [index, choose] = React.useState(2);
+        const beats = [
+            [t('铺垫', 'Setup'), t('信封没有邮戳。她把它翻过来，背面的火漆上压着一枚小小的月牙。', 'There was no postmark. She turned the envelope over. A tiny crescent moon was pressed into the wax.'), t('多给一个线索，先不解释。', 'Introduce a clue without explaining it.')],
+            [t('冲突', 'Conflict'), t('她刚摸到封口，哥哥一把按住了她的手。“这封信，你答应过我不拆的。”', 'Her brother stopped her hand at the seal. “You promised me you would never open that.”'), t('让另一个人物阻止她。', 'Bring in someone who wants to stop her.')],
+            [t('反转', 'Twist'), t('她拆开信，只读了第一行就愣住了。那是她自己的笔迹，落款却是明天。', 'She broke the seal and froze at the first line. The handwriting was hers. The date was tomorrow.'), t('揭开一个与预期相反的事实。', 'Reveal a fact that upends expectations.')],
+            [t('高潮', 'Climax'), t('她撕开信封，冲到站台边，举起信纸大喊：“停车！他还活着！”', 'She tore it open, ran to the edge of the platform and waved the page. “Stop the train! He’s alive!”'), t('把情绪推到最高点，让人物立刻行动。', 'Push the character to act at the emotional peak.')],
+            [t('留白', 'Pause'), t('她的手停在封口，直到末班车开走。那封信，她没拆。', 'Her hand rested on the seal until the last train pulled away. The envelope remained closed.'), t('停在答案揭晓之前。', 'Stop before revealing the answer.')]
+        ];
+        return React.createElement("div", { className: "dx-stack" },
+            React.createElement(RuopanDemo.Panel, { title: t('同一段上文', 'The same opening') },
+                React.createElement("p", null, t('末班车进站时，她收到了一封没有寄件人姓名的信。', 'As the last train pulled in, she received a letter with no sender’s name.')),
+                React.createElement("div", { className: "dx-options" }, beats.map(([label], i) => React.createElement("button", { "aria-pressed": index === i, key: i, type: "button", onClick: () => choose(i) }, label)))),
+            React.createElement(RuopanDemo.Panel, { title: t('续写示例', 'Example continuation') },
+                React.createElement("div", { "aria-live": "polite" },
+                    React.createElement("p", null, beats[index][1]),
+                    React.createElement("div", { className: "dx-callout dx-good" },
+                        React.createElement("strong", null,
+                            beats[index][0],
+                            " \u00B7 "),
+                        beats[index][2])),
+                React.createElement("small", null, t('五段预写示例只展示节奏差异，未调用线上模型。', 'These five prewritten examples illustrate pacing. No live model is used.'))));
+    }
+    RuopanDemo.StoryPacing = StoryPacing;
+})(RuopanDemo || (RuopanDemo = {}));
+var RuopanDemo;
+(function (RuopanDemo) {
     function Motif({ id }) {
         const style = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' };
-        return React.createElement("svg", { className: 'dx-motif dx-motif-' + id, viewBox: "0 0 92 64", "aria-hidden": "true", ...style }, id === 'ads' ? React.createElement(React.Fragment, null,
-            React.createElement("path", { d: "M7 52h75M14 44V30h9v14m7 0V23h9v21m7 0V15h9v29" }),
-            React.createElement("path", { d: "m59 24 10-6 11 6v14l-11 6-10-6Zm0 0 10 6 11-6m-11 6v14" })) :
-            id === 'rules' ? React.createElement(React.Fragment, null,
-                React.createElement("rect", { x: "9", y: "10", width: "41", height: "42", rx: "3" }),
-                React.createElement("path", { d: "M17 21h23m-23 8h17m-17 8h9m9 6h21l9-10" }),
-                React.createElement("rect", { x: "60", y: "18", width: "22", height: "16", rx: "3" }),
-                React.createElement("path", { d: "m65 25 4 4 7-8" })) :
-                id === 'support' ? React.createElement(React.Fragment, null,
-                    React.createElement("path", { d: "M8 11h48v27H30l-10 9v-9H8zm18 12h15" }),
-                    React.createElement("rect", { x: "50", y: "31", width: "33", height: "18", rx: "3" }),
-                    React.createElement("path", { d: "M56 31V21h20v10m-19 13h18v12H57zm4 5h9" })) :
-                    id === 'pnl' ? React.createElement(React.Fragment, null,
-                        React.createElement("path", { d: "M7 54h78M12 54V14h10v40m4-40h10v14m4-14v28h10V28m4 14v12h10V42m4 12V20h10v34" }),
-                        React.createElement("path", { d: "m60 10 8 8m0-8-8 8" })) :
-                        React.createElement(React.Fragment, null,
-                            React.createElement("path", { d: "M18 6h35l9 9v37H18zm35 0v10h9M25 22h28m-28 8h18m-18 8h12" }),
-                            React.createElement("circle", { cx: "62", cy: "39", r: "11" }),
-                            React.createElement("path", { d: "m70 47 10 9m-23-18 4 4 6-8" })));
+        return React.createElement("svg", { className: 'dx-motif dx-motif-' + id, viewBox: "0 0 92 64", "aria-hidden": "true", ...style }, id === 'aigc' ? React.createElement(React.Fragment, null,
+            React.createElement("rect", { x: "12", y: "9", width: "68", height: "46", rx: "4" }),
+            React.createElement("circle", { cx: "34", cy: "23", r: "5" }),
+            React.createElement("path", { d: "m12 48 20-16 12 9 14-16 22 22M55 9v46" })) :
+            id === 'character' ? React.createElement(React.Fragment, null,
+                React.createElement("path", { d: "M10 12h52v28H34l-9 9v-9H10z M24 26h23 M57 43v7m7-13v19m7-24v27m7-19v10" })) :
+                id === 'story' ? React.createElement(React.Fragment, null,
+                    React.createElement("path", { d: "M9 12q20-6 37 4 17-10 37-4v40q-19-6-37 3-17-9-37-3ZM46 16v39M17 22h18m-18 8h13m24-8h20m-20 8h15" })) :
+                    id === 'ads' ? React.createElement(React.Fragment, null,
+                        React.createElement("path", { d: "M7 52h75M14 44V30h9v14m7 0V23h9v21m7 0V15h9v29" }),
+                        React.createElement("path", { d: "m59 24 10-6 11 6v14l-11 6-10-6Zm0 0 10 6 11-6m-11 6v14" })) :
+                        id === 'rules' ? React.createElement(React.Fragment, null,
+                            React.createElement("rect", { x: "9", y: "10", width: "41", height: "42", rx: "3" }),
+                            React.createElement("path", { d: "M17 21h23m-23 8h17m-17 8h9m9 6h21l9-10" }),
+                            React.createElement("rect", { x: "60", y: "18", width: "22", height: "16", rx: "3" }),
+                            React.createElement("path", { d: "m65 25 4 4 7-8" })) :
+                            id === 'support' ? React.createElement(React.Fragment, null,
+                                React.createElement("path", { d: "M8 11h48v27H30l-10 9v-9H8zm18 12h15" }),
+                                React.createElement("rect", { x: "50", y: "31", width: "33", height: "18", rx: "3" }),
+                                React.createElement("path", { d: "M56 31V21h20v10m-19 13h18v12H57zm4 5h9" })) :
+                                id === 'pnl' ? React.createElement(React.Fragment, null,
+                                    React.createElement("path", { d: "M7 54h78M12 54V14h10v40m4-40h10v14m4-14v28h10V28m4 14v12h10V42m4 12V20h10v34" }),
+                                    React.createElement("path", { d: "m60 10 8 8m0-8-8 8" })) :
+                                    React.createElement(React.Fragment, null,
+                                        React.createElement("path", { d: "M18 6h35l9 9v37H18zm35 0v10h9M25 22h28m-28 8h18m-18 8h12" }),
+                                        React.createElement("circle", { cx: "62", cy: "39", r: "11" }),
+                                        React.createElement("path", { d: "m70 47 10 9m-23-18 4 4 6-8" })));
+    }
+    function StudyCard({ study, extra = false }) {
+        const t = RuopanDemo.useWords();
+        return React.createElement("article", { className: "dx-hub-card" },
+            extra ? React.createElement("span", { className: "dx-badge" }, t('独立原型 · 模拟数据', 'Standalone prototype · synthetic data')) : React.createElement(RuopanDemo.Badge, null),
+            React.createElement("div", { className: "dx-hub-body" },
+                React.createElement("div", null,
+                    React.createElement("h2", null,
+                        React.createElement("a", { href: '#demo-' + study.id }, t(...study.title))),
+                    React.createElement("p", null, t(...study.question))),
+                React.createElement(Motif, { id: study.id })),
+            React.createElement("a", { className: "dx-entry", href: '#demo-' + study.id + '?tab=prototype' },
+                t(...study.action),
+                " ",
+                React.createElement("span", { "aria-hidden": "true" }, "\u2197")));
     }
     function Hub() {
         const t = RuopanDemo.useWords();
-        return React.createElement("div", { className: "dx-hub-list" },
-            RuopanDemo.studies.map(s => React.createElement("article", { className: "dx-hub-card", key: s.id },
-                React.createElement(RuopanDemo.Badge, null),
-                React.createElement("div", { className: "dx-hub-body" },
-                    React.createElement("div", null,
-                        React.createElement("h2", null,
-                            React.createElement("a", { href: '#demo-' + s.id }, t(...s.title))),
-                        React.createElement("p", null, t(...s.question))),
-                    React.createElement(Motif, { id: s.id })),
-                React.createElement("a", { className: "dx-entry", href: '#demo-' + s.id + '?tab=prototype' },
-                    t(...s.action),
-                    " ",
-                    React.createElement("span", { "aria-hidden": "true" }, "\u2197")))),
-            RuopanDemo.liveDemos.map(d => React.createElement("article", { className: "dx-hub-card dx-hub-live", key: d.id },
-                React.createElement("span", { className: "dx-badge" }, t(...d.badge)),
-                React.createElement("div", { className: "dx-hub-body" },
-                    React.createElement("div", null,
-                        React.createElement("h2", null,
-                            React.createElement("a", { href: d.href, target: "_blank", rel: "noopener" }, t(...d.title))),
-                        React.createElement("p", null, t(...d.question))),
-                    React.createElement(Motif, { id: d.id })),
-                React.createElement("p", { className: "dx-hub-links" },
-                    React.createElement("a", { className: "dx-entry", href: d.href, target: "_blank", rel: "noopener" },
-                        t(...d.action),
-                        " ",
-                        React.createElement("span", { "aria-hidden": "true" }, "\u2197")),
-                    React.createElement("a", { className: "dx-entry", href: d.sourceHref, target: "_blank", rel: "noopener" },
-                        t(...d.source),
-                        " ",
-                        React.createElement("span", { "aria-hidden": "true" }, "\u2197"))))));
+        return React.createElement(React.Fragment, null,
+            React.createElement("div", { className: "dx-hub-list" }, RuopanDemo.studies.map(s => React.createElement(StudyCard, { key: s.id, study: s }))),
+            React.createElement("details", { className: "dx-independent" },
+                React.createElement("summary", null, t('其他独立原型', 'Other standalone prototypes')),
+                React.createElement("p", { className: "dx-muted" }, t('以下为独立的交互练习，使用模拟数据，不计入工作经历和项目成果。', 'These independent prototypes use simulated data and are separate from employment history and project results.')),
+                React.createElement("div", { className: "dx-hub-list" },
+                    RuopanDemo.prototypes.map(s => React.createElement(StudyCard, { key: s.id, study: s, extra: true })),
+                    RuopanDemo.liveDemos.map(d => React.createElement("article", { className: "dx-hub-card dx-hub-live", key: d.id },
+                        React.createElement("span", { className: "dx-badge" }, t(...d.badge)),
+                        React.createElement("div", { className: "dx-hub-body" },
+                            React.createElement("div", null,
+                                React.createElement("h2", null,
+                                    React.createElement("a", { href: d.href, target: "_blank", rel: "noopener" }, t(...d.title))),
+                                React.createElement("p", null, t(...d.question))),
+                            React.createElement(Motif, { id: d.id })),
+                        React.createElement("p", { className: "dx-hub-links" },
+                            React.createElement("a", { className: "dx-entry", href: d.href, target: "_blank", rel: "noopener" },
+                                t(...d.action),
+                                " ",
+                                React.createElement("span", { "aria-hidden": "true" }, "\u2197")),
+                            React.createElement("a", { className: "dx-entry", href: d.sourceHref, target: "_blank", rel: "noopener" },
+                                t(...d.source),
+                                " ",
+                                React.createElement("span", { "aria-hidden": "true" }, "\u2197"))))))));
     }
     function CaseView({ study, initialTab }) {
         const t = RuopanDemo.useWords();
@@ -822,12 +972,14 @@ var RuopanDemo;
                     return; e.preventDefault(); const next = e.key === 'Home' ? 0 : e.key === 'End' ? 1 : 1 - i; activate(next); document.getElementById(id + '-tab-' + next)?.focus(); } }, t(...s)))),
             React.createElement("div", { id: id + '-panel-0', role: "tabpanel", "aria-labelledby": id + '-tab-0', hidden: tab !== 0 },
                 React.createElement(RuopanDemo.Architecture, { study: study })),
-            React.createElement("div", { id: id + '-panel-1', role: "tabpanel", "aria-labelledby": id + '-tab-1', hidden: tab !== 1 }, visited && (study.id === 'ads' ? React.createElement(RuopanDemo.Advertising, null) : study.id === 'rules' ? React.createElement(RuopanDemo.Rules, null) : study.id === 'support' ? React.createElement(RuopanDemo.Support, { active: tab === 1 }) : React.createElement(RuopanDemo.Documents, null))),
+            React.createElement("div", { id: id + '-panel-1', role: "tabpanel", "aria-labelledby": id + '-tab-1', hidden: tab !== 1 }, visited && (study.id === 'ads' ? React.createElement(RuopanDemo.Advertising, null) :
+                study.id === 'aigc' ? React.createElement(RuopanDemo.ImageReview, null) : study.id === 'character' ? React.createElement(RuopanDemo.CharacterMemory, null) : study.id === 'story' ? React.createElement(RuopanDemo.StoryPacing, null) :
+                    study.id === 'rules' ? React.createElement(RuopanDemo.Rules, null) : study.id === 'support' ? React.createElement(RuopanDemo.Support, { active: tab === 1 }) : React.createElement(RuopanDemo.Documents, null))),
             React.createElement("footer", { className: "dx-back" },
                 React.createElement("a", { className: "dx-entry", href: "#demos" },
                     "\u2190 ",
                     t('全部交互演示', 'All interactive demos')),
-                React.createElement("a", { className: "dx-entry", href: '#' + study.project },
+                study.project !== 'demos' && React.createElement("a", { className: "dx-entry", href: '#' + study.project },
                     t('阅读项目案例', 'Read the case study'),
                     " \u2197")));
     }
@@ -842,7 +994,7 @@ var RuopanDemo;
         if (!el || !root)
             return;
         const lang = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'zh';
-        const study = RuopanDemo.studies.find(s => s.id === el.dataset.dxMount);
+        const study = [...RuopanDemo.studies, ...RuopanDemo.prototypes].find(s => s.id === el.dataset.dxMount);
         const initialTab = new URLSearchParams(location.hash.split('?')[1]).get('tab') === 'prototype' ? 1 : 0;
         root.render(React.createElement(RuopanDemo.Locale.Provider, { value: lang }, study ? React.createElement(CaseView, { key: study.id + '-' + initialTab, study: study, initialTab: initialTab }) : React.createElement(Hub, null)));
     }

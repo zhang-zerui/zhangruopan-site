@@ -24,11 +24,13 @@ try {
     page.on('pageerror',error=>failures.push(error.message));
     await page.goto(site.href+'#demos');
     await page.locator('.dx-hub-card').first().waitFor();
-    assert.equal(await page.locator('.dx-hub-card .dx-badge').count(),5);
+    assert.equal(await page.locator('.dx-hub-card:visible .dx-badge').count(),4);
+    await page.locator('details.dx-independent summary').click();
+    assert.equal(await page.locator('.dx-hub-card:visible .dx-badge').count(),8);
     await checkWidth(page,'index',width);
     await page.getByRole('link',{name:'试跑规则并核对原单'}).click();
     await page.getByRole('button',{name:'转译并试跑'}).waitFor();
-    for(const id of ['ads','rules','support','documents']){
+    for(const id of ['aigc','character','story','ads','rules','support','documents']){
       await page.goto(site.href+'#demo-'+id);
       const current=page.locator('#demo-'+id);
       await current.locator('.dx-node').first().waitFor();
@@ -42,10 +44,27 @@ try {
         await checkWidth(page,'Dify',width);
       }
       await current.getByRole('tab',{name:'可操作核心原型'}).click();
+      if(id==='aigc'){
+        const accept=current.getByRole('button',{name:'模拟双方核验通过'});
+        assert.ok(await accept.isDisabled());
+        await current.getByRole('button',{name:'模拟局部重绘'}).click();
+        await accept.click();
+        assert.ok(await current.getByText('人工核验完成').isVisible());
+      }
+      if(id==='character'){
+        await current.getByRole('button',{name:'召回后仍出戏'}).click();
+        assert.ok(await current.getByText(/角色把朋友当成了顾客/).isVisible());
+        await current.getByRole('button',{name:'符合人设'}).click();
+        assert.ok(await current.getByText(/靠窗的位置/).isVisible());
+      }
+      if(id==='story'){
+        await current.getByRole('button',{name:'留白',exact:true}).click();
+        assert.ok(await current.getByText(/那封信，她没拆/).isVisible());
+      }
       if(id==='ads'){
         const channel=current.getByLabel('渠道与口径');
         await channel.selectOption('shopee');
-        assert.ok(await current.getByText(/站点 ROAS 复盘的需求与口径/).isVisible());
+        assert.ok(await current.getByText(/模拟数据演示站点 ROAS 复盘/).isVisible());
         assert.equal(await current.getByRole('button',{name:'采纳',exact:true}).count(),0);
         await channel.selectOption('tiktok');
         await current.getByRole('button',{name:'采纳',exact:true}).click();
@@ -95,7 +114,7 @@ try {
     await page.locator('[data-language]').click();
     await page.locator('html[lang^="en"]').waitFor({state:'attached'});
     await page.goto(site.href+'#demos');
-    await page.getByRole('heading',{name:'Ad spend & sellable stock'}).waitFor();
+    await page.getByRole('heading',{name:'Ad and inventory decision agent and AI application platform'}).waitFor();
     await checkWidth(page,'English dark theme index',width);
     await page.goto(site.href+'#demo-rules');
     await page.getByRole('tab',{name:'Working prototype'}).click();

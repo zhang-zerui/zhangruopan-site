@@ -5,7 +5,7 @@ namespace RuopanDemo {
   export interface ArchNode { id: string; kind: Kind; label: Words; note: Words }
   export interface Graph { title: Words; rows: string[][]; edges: [string,string][]; nodes: ArchNode[] }
   export interface Study { id: string; title: Words; question: Words; action: Words; project: string; graphs: Graph[] }
-  export const badge: Words = ['脱敏逻辑复原 · 模拟演示数据','Desensitised logic · synthetic demo data'];
+  export const badge: Words = ['项目原理演示 · 模拟数据','Project walkthrough · synthetic data'];
   export const roles: Record<Kind, Words> = {
     source: ['数据来源','Source'], rule: ['确定性规则','Rule'], model: ['模型','Model'], human: ['人工','Human']
   };
@@ -25,18 +25,57 @@ namespace RuopanDemo {
       source:['查看代码','View the code'], sourceHref:'https://github.com/zhang-zerui/ecom-agent-skills/tree/feat/sku-pnl-guard'}
   ];
   export const studies: Study[] = [
-    {id:'ads', project:'project-ads', title:['广告与库存联合决策 Agent','Ad spend & sellable stock'],
-      question:['投放回报很好，什么时候仍要拦住加预算建议？','When should strong ad returns still hold back a budget recommendation?'],
-      action:['切换三种库存与归因状态','Compare three decision scenarios'], graphs:[graph(['决策链路','Decision path'],[
-        n('sources','source','广告平台与 ERP 只读数据','Ad platforms & read-only ERP','按店铺、站点、币种和归因口径取数。账面在库量与可售量分开保存。','Scope inputs by shop, site, currency and attribution. Keep on-hand and sellable units separate.'),
-        n('readiness','rule','数据就绪与组合 SKU 映射','Freshness & bundle mapping','检查两期同步水位和 T+1 回刷窗口。每个组合 SKU 必须映射到本站点的可售组件。','Check both sync watermarks and the T+1 revision window. A bundle needs a verified mapping to sellable components at this site.'),
-        n('query','rule','固定 SQL / API · 两期汇总','Fixed SQL / API · period totals','模板锁定过滤条件和分母，避免 Text-to-SQL 改写口径。TikTok 按期汇总归因收入÷花费；Shopee 按站点单列 ROAS。','Fixed queries preserve filters and denominators. TikTok divides period revenue by period spend. Shopee uses its own site-level ROAS.'),
-        n('grade','rule','工程置信度 · 高 / 中 / 低','Engineering confidence','同步、回刷期与库存核验直接决定评级。这里的高、中、低来自工程规则，不是模型自评。','Freshness, the revision window and inventory checks set the grade. The model cannot raise it.'),
-        n('stock','rule','可售库存 · 建议层拦截','Sellable stock · advice gate','可售量不足或映射缺失时，隐藏加预算动作。系统提供建议，预算执行权仍由运营持有。','Low or unverified sellable stock removes the increase action. The operator retains budget execution authority.'),
-        n('gateway','model','多模型网关 · 归因解释','Model gateway · explanation','模型只接收已核准的指标、等级和允许的建议类型，负责组织解释。模型异常时仍可读原始规则结果。','Models receive verified totals, grade and allowed actions. The rule result remains available if explanation generation fails.'),
-        n('owner','human','人工执行与绕过留痕','Human execution & audit','采纳与实际调整分开记录。绕过写入周复盘记录，保留站点、SKU 和原因，供运营与 IT 核对。','Adoption and execution are distinct. A bypass records the site, SKU and reason for weekly operations and IT review.')
+    {id:"aigc", project:"project-aigc", title:["多模态内容生产工作流", "Multimodal content workflow"],
+      question:["切换商品图的审核结果，看看哪些区域需要重绘。", "Change the review result to see which parts need redrawing."],
+      action:["试试局部重绘", "Try a local correction"], graphs:[graph(["从试稿到成图", "From draft to approved image"],[
+        n("aigc0", "model", "FLUX 试稿", "FLUX drafts", "验证场景氛围", "Explore scenes and lighting."),
+        n("aigc1", "human", "选定构图", "Selection", "美工挑选方案", "A designer picks a composition."),
+        n("aigc2", "model", "Seedream 精修", "Refinement", "只精修选定稿", "Seedream refines the selection."),
+        n("aigc3", "model", "核对商品参数", "Spec check", "模型核对颜色、接口和配件", "Check the color, ports and accessories."),
+        n("aigc4", "model", "局部重绘", "Local edit", "有误时只修改对应区域", "Redraw only mismatched areas."),
+        n("aigc5", "human", "人工核验", "Review", "美工和运营共同确认", "Design and operations review the result.")
       ])]},
-    {id:'rules', project:'project-notifications', title:['ERP 对话式规则与 Dify 管控台','Conversational ERP rules & Dify controls'],
+    {id:"ads", project:"project-ads", title:["广告与库存决策 Agent 及 AI 应用平台", "Ad and inventory decision agent and AI application platform"],
+      question:["投放回报很好，什么时候仍要拦住加预算建议？", "When should a budget increase be blocked despite strong returns?"],
+      action:["切换三种库存与归因状态", "Compare three decision scenarios"], graphs:[graph(["从运营提问到库存核验", "From a question to a stock check"],[
+        n("ads0", "model", "理解问题", "Interpret", "识别运营的分析意图", "Identify the operator’s question."),
+        n("ads1", "rule", "校验权限", "Permissions", "按 ERP 权限校验工具调用", "Check ERP permissions for the tool."),
+        n("ads2", "source", "固定取数", "Source data", "通过固定 SQL 和 API 取数", "Use fixed SQL queries and APIs."),
+        n("ads3", "rule", "计算指标", "Calculate", "程序计算，关键数字可回查", "Code calculates traceable metrics."),
+        n("ads4", "model", "分析与建议", "Analyze", "解释变化，拟定建议", "Explain changes and draft advice."),
+        n("ads5", "rule", "核准库存", "Stock check", "库存未核准，拦截加投建议", "Block increases if stock is unverified.")
+      ]),graph(['应用平台与评测','Platform and evaluation'],[
+        n('tools','rule','Agent、Workflow 与 MCP 工具管理','Agents, workflows and MCP tools','统一管理应用和工具，按 ERP 权限核验工具调用。','Manage applications and tools centrally and check calls against ERP permissions.'),
+        n('version','rule','版本管理与回归','Versions and regression','用同一组 ROAS 下降案例对比新旧版本。','Compare both versions on the same set of ROAS declines.'),
+        n('trace','source','Trace / Span 分段定位','Trace and span inspection','依次检查取数、平台处理、模型执行和结果校验。','Inspect retrieval, platform processing, model execution and output checks.'),
+        n('feedback','human','查看成本与反馈','Costs and feedback','结合 Token 成本监控和用户反馈查看版本表现。','Review version performance alongside token costs and user feedback.')
+      ])]},
+    {id:"character", project:"project-character", title:["AI 角色互动与语音包商业化", "AI character interaction and voice pack monetization"],
+      question:["角色忘了约定，问题出在记忆召回还是人设约束？", "The character forgot a promise. Is it a retrieval problem or a persona problem?"],
+      action:["对比三种角色回复", "Compare three replies"], graphs:[graph(["角色如何记住共同经历", "How a character recalls shared experiences"],[
+        n("character0", "human", "设定角色", "Character card", "明确身份、口吻与关系", "Set identity, voice and relationship."),
+        n("character1", "source", "写入记忆", "Memory store", "保存世界观、剧情与关系", "Store the world, plot and relationships."),
+        n("character2", "source", "RAG 召回", "Retrieval", "根据当前对话查找相关记忆", "Retrieve memories relevant to this turn."),
+        n("character3", "rule", "注入上下文", "Context", "把记忆和角色约束放入当轮上下文", "Combine memory and persona constraints."),
+        n("character4", "model", "生成回复", "Response", "按角色口吻和知识边界作答", "Reply in character, within known facts."),
+        n("character5", "human", "复盘出戏", "Review", "核对召回记录和人设约束", "Check retrieval and prompt constraints.")
+      ]),graph(['语音包商业化','Voice packs'],[
+        n('sku','human','语音包 SKU 设计','Voice pack SKUs','为角色语音包设计可供购买的商品单元。','Define the voice packs a user can buy.'),
+        n('price','human','制定定价','Set prices','为语音包制定价格。此处不展示具体售价。','Set prices for each pack. Specific prices are not shown.'),
+        n('buy','human','规划购买流程','Plan the purchase flow','梳理用户从选择语音包到完成购买的操作。','Map the steps from choosing a voice pack to completing the purchase.')
+      ])]},
+    {id:"story", project:"project-story", title:["剧情节奏控制与 AI 续写", "Story pacing and AI continuation"],
+      question:["给同一段上文换一个节拍，下一段会怎么写？", "How does the same opening change when you choose a different beat?"],
+      action:["切换五种剧情节奏", "Try all five story beats"], graphs:[graph(["创作者如何控制下一段", "How a writer directs the next paragraph"],[
+        n("story0", "source", "已有剧情", "Story so far", "保留上文和人物关系", "Keep prior events and relationships."),
+        n("story1", "human", "设定节奏", "Choose a beat", "选择铺垫、冲突、反转、高潮或留白", "Set up, build conflict, twist, peak or pause."),
+        n("story2", "rule", "生成策略", "Generation policy", "模型路由、失败重试与降级", "Route the task and handle failures."),
+        n("story3", "model", "结合上文续写", "Continuation", "按照设定的节奏续写", "Continue in context at the chosen pace.")
+      ])]}
+  ];
+  // Extra prototypes illustrate concepts without attributing them to any employer.
+  export const prototypes: Study[] = [
+    {id:'rules', project:'demos', title:['ERP 对话式规则与 Dify 管控台','Conversational ERP rules & Dify controls'],
       question:['一句话催付款，怎样避免催到已经付清的单？','How do you prevent a reminder after the final payment clears?'],
       action:['试跑规则并核对原单','Dry-run a rule against its documents'],graphs:[
       graph(['NL2Rule 规则链路','NL2Rule pipeline'],[
@@ -61,7 +100,7 @@ namespace RuopanDemo {
         n('assert','rule','PRD 断言与 Mock 快照回归','Assertions & mock snapshots','用原问题核对工具可见性、拒绝原因与输出字段。一键回归使用固定模拟快照。','Replay a fixed mock snapshot against PRD assertions for tool visibility, denials and output fields.')
       ],[['org'],['org-grants'],['auth'],['mcp','image'],['ops','dev'],['assert']],
       [['org','org-grants'],['org-grants','auth'],['auth','mcp'],['auth','image'],['mcp','ops'],['image','ops'],['mcp','dev'],['image','dev'],['dev','assert']])]},
-    {id:'support',project:'project-support',title:['Shopee 硬件客服与售后 Agent','Shopee hardware support'],
+    {id:'support',project:'demos',title:['硬件客服与售后 Agent','Hardware support agent'],
       question:['买家突然要求退款时，正在进行的排障会怎样？','What happens when a refund request interrupts troubleshooting?'],
       action:['运行三段买家对话','Play three buyer conversations'],graphs:[graph(['售后消息链路','After-sales workflow'],[
         n('shops','source','Shopee Chat API · 分店授权','Shopee Chat API · per shop','多品牌多店铺各自持有 shop_id OAuth 授权和会话空间，避免串店查单和凭据混用。','Each shop has its own OAuth grant and conversation scope to avoid cross-shop lookups or credential reuse.'),
@@ -74,7 +113,7 @@ namespace RuopanDemo {
         n('reply','human','Copilot 草稿 / 标准自动回复','Copilot draft / standard reply','只有已验证的高频标准问题自动回复，证据不足或触发红线时仅供人工参考。','Verified routine questions may receive an automatic answer. Uncertain or sensitive cases produce a staff-only draft.')
       ],[['shops'],['redis'],['guard'],['state'],['identify'],['orders','kb'],['reply']],
       [['shops','redis'],['redis','guard'],['guard','state'],['state','identify'],['identify','orders'],['identify','kb'],['orders','reply'],['kb','reply']])]},
-    {id:'documents',project:'project-docs',title:['多模态物流单据与人工复核','Multimodal freight document review'],
+    {id:'documents',project:'demos',title:['多模态物流单据与人工复核','Multimodal freight document review'],
       question:['模型读错一位箱号，谁能在写入前发现？','How do you catch a one-digit container error before writing it back?'],
       action:['对照提单修正并放行','Reconcile a bill and release the write'],graphs:[graph(['单据解析与复核','Document review path'],[
         n('paper','source','多版式提单与托书','Bills & booking forms','印章、歪斜、跨页和不同客户的版式会改变字段位置，输入保留原图坐标。','Stamps, skew, page breaks and customer layouts move fields. Keep source coordinates.'),

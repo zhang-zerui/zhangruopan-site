@@ -4,15 +4,15 @@
 
 ## 结构
 
-纯静态站点，没有构建步骤。
+站点页面用静态 HTML，桌宠调用 Vercel 上的对话接口。
 
 | 路径 | 内容 |
 | --- | --- |
 | `index.html` | 首页、作品、案例详情、关于、设计方法、文章、联系，以及聊天桌宠 |
 | `portfolio.css` / `portfolio.js` | 页面样式，以及路由、中英切换和四季店面的交互 |
 | `support.js` / `resources.js` / `vendor/` | 聊天桌宠运行时（本地 React 18） |
-| `demos/` | 四个脱敏的交互演示（TypeScript 源码，编译产物是 `demos/interactive.js`） |
-| `assets/` | 店面插画、案例配图、本地字体 |
+| `demos/` | 四个履历项目的交互演示及独立原型（TypeScript 源码，编译产物是 `demos/interactive.js`） |
+| `assets/` | 店面插画、插图资源、本地字体 |
 | `media/` | 网站图标和桌宠动作图 |
 | `zhangruopan-cv.pdf` | 可下载的简历，替换后要同步更新 `index.html` 里链接的 `?v=` 版本号 |
 
@@ -37,7 +37,7 @@ npm --prefix demos run build
 
 ## 内容口径
 
-网站上的履历、数字和时间都以最新版简历（`zhangruopan-cv.pdf`）为准。
+网站上的履历、数字和时间都以最新版简历（`zhangruopan-cv.pdf`）为准。首页、店内小票、关于、作品详情、交互演示、桌宠资料和备用回答同步维护。独立原型使用模拟数据，与履历项目分开。
 
 ## 桌宠对话（DeepSeek）
 

@@ -147,3 +147,5 @@ html[data-theme="dark"] #rp-site .dx-page {
   #rp-site .dx-scan {max-height:26vh}
   #rp-site .dx-review-field input {scroll-margin-top:calc(26vh + 125px)}
 }
+#rp-site .dx-independent {margin-top:32px;border-top:1px solid var(--rp-edge);padding-top:18px}
+#rp-site .dx-independent>p {margin:8px 0 18px;font-family:var(--rp-sans)}

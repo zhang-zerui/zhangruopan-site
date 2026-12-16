@@ -736,3 +736,34 @@ html:not([lang^="en"]) #rp-site .rp-lede-en {display:none}
   #rp-site .rp-case-link,#rp-site .rp-diagram-link {display:inline-flex;align-items:center;min-height:40px}
   #rp-site .rp-card-actions {gap:4px 20px}
 }
+
+/* The four case covers use the page language and the original 974 × 700 artwork frame. */
+.rp-board {display:grid;place-items:center;width:100%;aspect-ratio:974/700;container-type:inline-size;background:var(--mount);font:400 14px/1.35 var(--rp-sans);text-align:left;color:#202635;border-radius:inherit}
+.rb-aigc {--mount:#cadddf;--ink:#2c6c78;--tint:#e8f3f3}
+.rb-ads {--mount:#d5cce5;--ink:#54598c;--tint:#efeff9}
+.rb-character {--mount:#e3c9c4;--ink:#934f52;--tint:#f9eeeb}
+.rb-story {--mount:#b8d6c6;--ink:#356c59;--tint:#e6f2ec}
+.rb-ui {width:84cqw;display:block;padding:3.7cqw 4.5cqw 3.9cqw;border-radius:2cqw;background:#fff;box-shadow:0 1.4cqw 3cqw #24203622;transition:transform .28s ease}
+.rp-media:hover .rb-ui,.rp-zoom:hover .rb-ui {transform:scale(1.018)}
+.rb-top,.rb-line {display:flex;align-items:center;gap:1.6cqw}
+.rb-top {font-size:2.65cqw;font-weight:600;color:var(--ink)}
+.rb-top svg {width:4.9cqw;height:4.9cqw;padding:.6cqw;border-radius:1cqw;color:white;background:var(--ink)}
+.rb-top small {margin-left:auto;font:500 2.3cqw/1.4 var(--rp-sans);color:#697286}
+.rb-ui>strong {display:block;margin:3.6cqw 0 2.3cqw;font-size:4.8cqw;letter-spacing:-.025em}
+.rb-line {justify-content:space-between;padding:1.75cqw 0;border-top:1px solid #e8e9ee;font-size:2.9cqw}
+.rb-line>span {color:#505b70}
+.rb-line>b {font-weight:500;color:var(--ink);background:var(--tint);padding:.55cqw 1.65cqw;border-radius:1cqw;font-size:2.75cqw}
+.rb-aigc .rb-line:nth-child(4)>b,.rb-ads .rb-line:nth-child(4)>b {background:#fdf1df;color:#94580a}
+.rb-ads .rb-line:nth-child(5)>b {background:#f9ecec;color:#913d40}
+.rb-foot {display:block;margin-top:1.4cqw;font-size:2.7cqw;color:var(--ink);font-weight:500}
+.rp-sys-chips>p {flex-basis:100%;font:400 14px/1.6 var(--rp-sans)}
+#rp-lightbox-body .rp-arch {margin:0}
+#rp-lightbox-body .rp-arch-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
+#rp-lightbox-body .rp-arch-steps li+li:before {display:none}
+#rp-lightbox-body .rp-arch-steps {counter-reset:step}
+#rp-lightbox-body .rp-arch-steps li {counter-increment:step}
+#rp-lightbox-body .rp-arch-steps em:before {content:counter(step) " · "}
+@media(max-width:700px){
+  #rp-lightbox-body .rp-arch-steps {grid-template-columns:1fr}
+  .rp-detail-gallery .rp-board {height:100%}
+}

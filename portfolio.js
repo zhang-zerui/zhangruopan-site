@@ -235,16 +235,16 @@
   function openExhibit(button) {
     dialogBody.replaceChildren();
     if (button.hasAttribute('data-cover')) {
-      const image = button.querySelector('img').cloneNode(true);
+      const image = button.querySelector('.rp-board,img').cloneNode(true);
       image.removeAttribute('loading');
       dialogBody.append(image);
-      dialogTitle.textContent = inEnglish() ? 'Case study' : '案例封面';
+      dialogTitle.textContent = inEnglish() ? 'Example interface' : '界面示例';
     } else {
       const id = button.dataset.openFigure;
       const exhibit = byId(id)?.querySelector('[data-exhibit]');
       if (!exhibit) return;
       for (const child of exhibit.children) dialogBody.append(child.cloneNode(true));
-      dialogTitle.textContent = inEnglish() ? 'Design exhibit' : '脱敏设计图';
+      dialogTitle.textContent = inEnglish() ? 'Project workflow' : '项目流程图';
     }
     opener = button;
     dialog.showModal();
@@ -266,7 +266,14 @@
   let currentView = 'home';
   const detailIds = new Set(views.map(view => view.id));
   function showRoute({initial = false} = {}) {
-    const [anchor] = location.hash.slice(1).split('?');
+    const [hash] = location.hash.slice(1).split('?');
+    // Saved links to archived cases now open a related prototype or current case.
+    const redirects = new Map([
+      ['project-platform', 'project-ads'], ['project-notifications', 'demo-rules'],
+      ['project-support', 'demo-support'], ['project-docs', 'demo-documents'],
+      ['project-rag', 'methods']
+    ]);
+    const anchor = redirects.get(hash) || hash;
     const section = anchor === 'contact' ? currentView : detailIds.has(anchor) ? anchor : 'home';
     if (dialog.open) dialog.close();
     setMobileMenu(false);

@@ -5,5 +5,5 @@
     "types": ["react", "react-dom"], "strict": true, "skipLibCheck": true,
     "allowUmdGlobalAccess": true, "noEmitOnError": true, "removeComments": false
   },
-  "files": ["data/architecture.ts", "data/scenarios.ts", "logic.ts", "shared.tsx", "advertising.tsx", "rules.tsx", "support.tsx", "documents.tsx", "app.tsx"]
+  "files": ["data/architecture.ts", "data/scenarios.ts", "logic.ts", "shared.tsx", "advertising.tsx", "rules.tsx", "support.tsx", "documents.tsx", "creative.tsx", "app.tsx"]
 }

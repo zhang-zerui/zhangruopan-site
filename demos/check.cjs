@@ -14,15 +14,21 @@ vm.runInContext(read('demos/interactive.js'), context);
 const demo = context.RuopanDemo;
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('four deep links, two rule views, connected graphs and visible labels', () => {
+test('four resume projects, separate prototypes, connected graphs and visible labels', () => {
   const html = read('index.html');
   assert.equal(demo.studies.length, 4);
-  assert.equal(demo.studies.flatMap(s => s.graphs).length, 5);
+  assert.deepEqual(plain(demo.studies.map(s=>s.id)), ['aigc','ads','character','story']);
+  assert.equal(demo.studies.flatMap(s => s.graphs).length, 6);
+  assert.equal(demo.prototypes.length, 3);
+  assert.equal(demo.prototypes.flatMap(s => s.graphs).length, 4);
   assert.equal(demo.liveDemos.length, 1);
   for (const d of demo.liveDemos) assert.ok(d.href.startsWith('https://') && d.sourceHref.startsWith('https://github.com/'));
-  for (const s of demo.studies) {
+  for (const s of [...demo.studies,...demo.prototypes]) {
     assert.ok(html.includes('id="demo-' + s.id + '" data-view'));
-    assert.ok(html.includes('href="#demo-' + s.id + '?tab=prototype"'));
+    if (demo.studies.includes(s)) {
+      assert.ok(html.includes('href="#demo-' + s.id + '?tab=prototype"'));
+      assert.equal(s.project, 'project-' + s.id);
+    } else assert.equal(s.project,'demos');
     assert.ok(html.includes('id="' + s.project + '" data-view'));
     for (const g of s.graphs) {
       const ids = new Set(g.nodes.map(n => n.id));
@@ -124,4 +130,23 @@ test('all nine drawing boxes are inside the synthetic source canvas', () => {
     const [x,y,w,h]=f.box;
     assert.ok(x>=0 && y>=0 && x+w<=580 && y+h<=680);
   }
+});
+
+test('the case index, dates, assistant facts and CV links agree', () => {
+  const html = read('index.html');
+  const {SYSTEM_PROMPT} = require('../api/_knowledge');
+  for (const study of demo.studies) {
+    assert.ok(html.includes(study.title[0]));
+    assert.ok(SYSTEM_PROMPT.includes(study.title[0]));
+    assert.ok(html.includes('data-exhibit="'+study.project+'"'));
+  }
+  for (const text of [html,SYSTEM_PROMPT]) {
+    for (const fact of ['2025.11 – 2026.10','2023.10 – 2025.09','2021.09 – 2023.09','2020.11 – 2021.05',
+                        '3 年 AI 产品经验','团队成果','98%+','18 个百分点','13 个百分点','UAT']) {
+      assert.ok(text.includes(fact),fact);
+    }
+  }
+  const links = Array.from(html.matchAll(/href="(\.\/zhangruopan-cv\.pdf\?v=[^"]+)"/g),m=>m[1]);
+  assert.equal(links.length,5);
+  assert.equal(new Set(links).size,1);
 });
