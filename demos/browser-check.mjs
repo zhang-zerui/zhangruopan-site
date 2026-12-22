@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {fileURLToPath} from 'node:url';
 
-const site = new URL('../index.html',import.meta.url);
+const site = new URL('../classic.html',import.meta.url);
 const browser = await chromium.launch();
 const failures=[];
 const sizes=[[320,720],[390,844],[768,1024],[1280,900]];

@@ -15,7 +15,7 @@ const demo = context.RuopanDemo;
 const plain = value => JSON.parse(JSON.stringify(value));
 
 test('four resume projects, separate prototypes, connected graphs and visible labels', () => {
-  const html = read('index.html');
+  const html = read('classic.html');
   assert.equal(demo.studies.length, 4);
   assert.deepEqual(plain(demo.studies.map(s=>s.id)), ['aigc','ads','character','story']);
   assert.equal(demo.studies.flatMap(s => s.graphs).length, 6);
@@ -133,7 +133,7 @@ test('all nine drawing boxes are inside the synthetic source canvas', () => {
 });
 
 test('the case index, dates, assistant facts and CV links agree', () => {
-  const html = read('index.html');
+  const html = read('classic.html');
   const {SYSTEM_PROMPT} = require('../api/_knowledge');
   for (const study of demo.studies) {
     assert.ok(html.includes(study.title[0]));

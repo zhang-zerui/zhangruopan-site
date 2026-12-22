@@ -8,7 +8,9 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `index.html` | 首页、作品、案例详情、关于、设计方法、文章、联系，以及聊天桌宠 |
+| `index.html` / `site.js` | 新版首页，3D 图形和案例详情（脚本必须单独成文件，安全设置会拦截内联脚本） |
+| `junshi.html` / `junshi.js` | 互动聊天小样《军师，你还在吗？》 |
+| `classic.html` | 旧版中英双语作品集，地址 /classic |
 | `portfolio.css` / `portfolio.js` | 页面样式，以及路由、中英切换和四季店面的交互 |
 | `support.js` / `resources.js` / `vendor/` | 聊天桌宠运行时（本地 React 18） |
 | `demos/` | 四个履历项目的交互演示及独立原型（TypeScript 源码，编译产物是 `demos/interactive.js`） |

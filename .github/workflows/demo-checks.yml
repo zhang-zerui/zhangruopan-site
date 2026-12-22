@@ -4,14 +4,14 @@ on:
   push:
     paths:
       - 'demos/**'
-      - 'index.html'
+      - 'classic.html'
       - 'portfolio.js'
       - 'portfolio.css'
       - '.github/workflows/demo-checks.yml'
   pull_request:
     paths:
       - 'demos/**'
-      - 'index.html'
+      - 'classic.html'
       - 'portfolio.js'
       - 'portfolio.css'
       - '.github/workflows/demo-checks.yml'
