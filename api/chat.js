@@ -6,7 +6,7 @@ const { SYSTEM_PROMPT } = require('./_knowledge');
 
 const API_URL = 'https://api.deepseek.com/chat/completions';
 const MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
-const MAX_QUESTION = 500;        // 单条问题最多字符数
+const MAX_QUESTION = 1500;       // 单条问题最多字符数
 const MAX_HISTORY_TURNS = 8;     // 只带最近 8 条历史
 const MAX_HISTORY_CHARS = 1200;  // 每条历史最多字符数
 const MAX_TOKENS = 700;          // 单次回复上限，控制成本
