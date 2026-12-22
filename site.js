@@ -14,6 +14,20 @@ document.querySelectorAll('.tabs').forEach(function(g){var B=[].slice.call(g.chi
 var secs=[].slice.call(document.querySelectorAll('main>section')),links=[].slice.call(document.querySelectorAll('nav a:not(.cv)')),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 links.forEach(function(l,i){l.onclick=function(e){e.preventDefault();secs[i].scrollIntoView({behavior:calm?'auto':'smooth'})}});
 var cur=-1;
+/* 点机器人聊天 */
+var busy=0;(function(){var R=document.documentElement,box=document.getElementById('chat'),log=document.getElementById('log'),q=document.getElementById('q'),ask=document.getElementById('ask'),send=box.querySelector('form button'),bot=document.querySelector('.bot'),hist=[];
+var QS=['他做过哪些 AI 产品？','角色聊着聊着出戏，怎么查？','哪些是他做的，哪些是团队的？','怎么联系他？'],
+OFF=['他有三年 AI 产品经验。在彩云小梦做剧情续写和 AI 角色互动，在智汇主导商品图工作流和广告库存决策 Agent。关掉聊天往下滑，每个项目都有详细案例。','先看关键记忆有没有被召回。没召回，就查检索策略。召回了还是跑偏，就查角色卡和提示词的约束。','彩云小梦的指标都是团队成果。他负责剧情续写和角色互动的产品设计，主导语音包的定价和购买流程，参与模型策略。智汇的两个项目，他是项目负责人，和 7 人产研测团队一起做。','邮箱 ruopan@zhangruopan.com，电话 15975386509，微信 quartZ0520。'];
+function add(s,c){var p=document.createElement('p');p.textContent=s;if(c)p.className=c;log.appendChild(p);log.scrollTop=log.scrollHeight;return p}
+function open(){if(!box.hidden)return;scrollTo({top:0,behavior:'instant'});R.classList.add('talking');box.hidden=false;if(!log.firstChild)add('你好，我是若磐网站上的 AI 助手。他的项目、做法、分工，都可以问我。');fit();q.focus({preventScroll:true})}
+function close(){box.hidden=true;R.classList.remove('talking');bot.focus({preventScroll:true})}
+function fit(){var v=window.visualViewport;if(v)box.style.setProperty('--vh',v.height+'px')}
+if(window.visualViewport)visualViewport.addEventListener('resize',function(){fit();log.scrollTop=log.scrollHeight});
+function say(s){s=s.trim();if(!s||busy)return;busy=1;send.disabled=true;ask.hidden=true;ask.style.display='none';q.value='';add(s,'me');var p=add('正在想…','wait'),got='',ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},30000);
+fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:s,history:hist}),signal:ctl.signal}).then(function(r){if(!r.ok||!r.body)throw 0;var rd=r.body.getReader(),d=new TextDecoder();return(function next(){return rd.read().then(function(x){if(x.done)return;got+=d.decode(x.value,{stream:true});if(got){p.className='';var end=log.scrollHeight-log.scrollTop-log.clientHeight<60;p.textContent=got;if(end)log.scrollTop=log.scrollHeight}return next()})})()}).then(function(){if(!got)throw 0}).catch(function(){p.className='';if(got)p.textContent=got+'\n（连接断了，回答没有说完）';else{var i=QS.indexOf(s);p.textContent=i<0?'现在连不上，没法回答这个问题。可以换个时间再问，或者直接联系他：ruopan@zhangruopan.com，微信 quartZ0520。':OFF[i];if(i<0)got=''}}).then(function(){clearTimeout(tm);if(got)hist.push({role:'user',content:s},{role:'assistant',content:got});hist=hist.slice(-8);busy=0;send.disabled=false;log.scrollTop=log.scrollHeight;if(matchMedia('(hover:hover)').matches)q.focus({preventScroll:true})})}
+QS.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=function(){say(s)};ask.appendChild(b)});
+bot.onclick=open;box.querySelector('[data-close]').onclick=close;box.querySelector('form').onsubmit=function(e){e.preventDefault();say(q.value)};
+addEventListener('keydown',function(e){if(e.key=='Escape'&&!box.hidden)close()})})();
 /* 旧站的链接还能用 */
 (function(){var m={character:'d2',story:'d3',aigc:'d4',ads:'d5'},h=location.hash.replace(/^#/,'').split('?')[0],k=h.match(/^(?:project|demo)-(\w+)$/),id=k?m[k[1]]:{articles:'d7',demos:'d6',methods:'d8'}[h],s={contact:7,experience:7,projects:1,'all-work':1}[h];
 if(id)document.getElementById(id).showModal();else if(s)secs[s].scrollIntoView()})();
@@ -97,7 +111,7 @@ function size(){var d=Math.min(devicePixelRatio||1,1.75);wid=innerWidth;hei=inne
   if(wid<=760){x0=8;x1=wid-8;y0=(way||h).getBoundingClientRect().bottom-R.top+14;y1=low.getBoundingClientRect().top-R.top-14}
   else{x0=Math.max(hr.right,low.getBoundingClientRect().right,way?way.getBoundingClientRect().right:0)+wid*.02;x1=wid*.985;y0=70;y1=hei-24;base=Math.max(4.7,8.2*hei/wid)}
   var aw=Math.max(80,x1-x0)/wid*2,ah=Math.max(80,y1-y0)/hei*2,d=Math.max(base,hh*F*2/ah+.6,hw*F*hei/wid*2/aw+.6);
-  return[(x0+x1)/wid-1,1-(y0+y1)/hei,d]})}
+  return[(x0+x1)/wid-1,1-(y0+y1)/hei,d]});var L=LAY[0],b=document.querySelector('.bot').style,H=F/L[2]*hei*1.12,W=F/L[2]*hei*1.16;b.right='auto';b.left=(L[0]+1)/2*wid-W/2*1.04+'px';b.top=(1-L[1])/2*hei-H*.56+'px';b.width=W*1.1+'px';b.height=H*1.2+'px'}
 function place(k){her+=((SM[cur]?1:0)-her)*k;var l=LAY[cur];shx+=(l[0]-shx)*k;shy+=(l[1]-shy)*k;dist+=(l[2]-dist)*k}
 function tgt(v,s,o){var x=v[0],y=v[1],z=v[2],k=v[5];if(!calm){if(s==0&&k==1){var w=.16+.22*Math.sin(time*5)*(Math.sin(time*.8)>-.35?1:0),X0=.58,Y0=-.5,dx=x-X0,dy=y-Y0;x=X0+dx*Math.cos(w)-dy*Math.sin(w);y=Y0+dx*Math.sin(w)+dy*Math.cos(w)}if(s==0&&k==2&&time%3.8<.15)y=.5+(y-.5)*.12;if(s==5){x+=.09*Math.sin(time*1.4);y+=.07*Math.cos(time*1.4)}if(s==6&&k){x+=.16*Math.sin(time*2.1)-.1;y+=.025*Math.sin(time*11)}if(s==7&&k)y+=.2*Math.max(0,Math.sin(time*4-k*.8));if(s==1&&k){var h=1+.09*Math.pow(Math.max(0,Math.sin(time*3.2)),3);x*=h;y=1.02+(y-1.02)*h+.03*Math.sin(time*1.3)}if(s==2)y=(y+1.2)*(1+.13*Math.sin(time*2.2-k*.9))-1.2;if(s==3&&k)z+=.1*Math.sin(time*1.8);if(s==4&&k){var q=time%2.8;if(q<.55)x+=.035*Math.sin(q*46)*(1-q/.55)}}o[0]=x;o[1]=y;o[2]=z}
 var o=[0,0,0];
@@ -122,7 +136,7 @@ function draw(){var c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(pit),q=Math.sin(p
 function kick(){age=0;for(var i=0;i<N;i++){var a=rnd[i]*6.28*7;Ve[i*3]+=Math.cos(a)*(1+4*rnd[i]);Ve[i*3+1]+=Math.sin(a*1.7)*4*rnd[i];Ve[i*3+2]+=Math.sin(a)*(1+4*rnd[i])}}
 function still(){place(1);yaw=YAW[cur];pit=PIT[cur];sim(0);draw()}
 function frame(t){if(document.querySelector('dialog[open]')){t0=t;requestAnimationFrame(frame);return}var dt=Math.min(.033,(t-t0)/1000);t0=t;time+=dt;sx+=(mx-sx)*Math.min(1,dt*7);sy+=(my-sy)*Math.min(1,dt*7);
- yaw+=(YAW[cur]+sx*.32+Math.sin(time*.35)*.16-yaw)*Math.min(1,dt*2.6);pit+=(PIT[cur]-sy*.18-pit)*Math.min(1,dt*2.6);place(Math.min(1,dt*4));sim(dt);draw();requestAnimationFrame(frame)}
+ yaw+=(YAW[cur]+sx*.32+Math.sin(time*.35)*.16-yaw)*Math.min(1,dt*2.6);pit+=(PIT[cur]-sy*.18+(busy?.13*Math.sin(time*7):0)-pit)*Math.min(1,dt*(busy?7:2.6));place(Math.min(1,dt*4));sim(dt);draw();requestAnimationFrame(frame)}
 size();setCur();place(1);if(document.fonts)document.fonts.ready.then(function(){size();if(calm)still()});
 addEventListener('resize',function(){size();if(calm)still()});
 addEventListener('scroll',function(){if(setCur()){if(calm)still();else kick()}},{passive:true});
