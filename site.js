@@ -153,3 +153,149 @@ document.documentElement.addEventListener('pointerleave',function(){on=false;mx=
 if(calm)still();else requestAnimationFrame(function(t){t0=t;frame(t)});
 window.__v={N:N,step:function(n,x,y){if(x!=null){mx=sx=x;my=sy=y;on=true}for(;n--;){time+=.016;place(.07);yaw+=(YAW[cur]-yaw)*.05;pit+=(PIT[cur]-pit)*.05;sim(.016)}draw()}};
 })();
+/* ================= 个人作品：拆开看 ================= */
+(function(){
+var FACTS=[0.0, 0.01, 0.0246, 0.04, 0.060001, 0.0834, 0.1, 0.107, 0.1111, 0.1233, 0.15, 0.1713, 0.1818, 0.2, 0.2018, 0.2143, 0.2344, 0.25, 0.2742, 0.5, 0.63, 0.7037, 0.955556, 0.97, 1.8, 2.2, 2.76, 3.6, 6.0, 6.5, 6.85, 6.95, 7.03, 7.2, 10.0, 10.5, 12.0, 14.93, 15.0, 16.0, 20.0, 21.39, 25.0, 26.45, 29.99, 34.99, 36.26, 39.99, 40.0, 41.0, 43.66, 45.2, 50.0, 62.0, 70.4, 72.0, 135.0, 180.0, 220.055014, 400.0, 466.822274, 567.0, 639.84, 698.4, 900.0, 1018.5, 1300.0, 1548.0, 1600.0, 1619.48, 2011.18, 2246.4, 2257.5, 2399.4, 2655.0, 2740.66, 2780.0, 3000.0, 3276.0, 3327.83, 3329.36, 3587.18, 4018.89, 4048.65, 4074.0, 4385.86, 4600.0, 4615.65, 5255.49, 5398.2, 5850.0, 6327.83, 8630.0, 8800.0, 9030.0, 13104.0, 14000.0, 15996.0, 22800.0, 26991.0, 42987.0],DIAG=[{"n":"深圳 3C 精品大卖","t":329.1,"l":["agent","defer","covered"],"p":[["广告投放",180.4],["客服售后",51.1],["财务对账",52.6]],"cov":["选品与利润核算","ROI 复盘","库存补货"]},{"n":"宁波工贸一体小家电","t":114.5,"l":["defer","agent","covered"],"p":[["库存补货",54.4],["选品与利润核算",28.8],["财务对账",22.3]],"cov":["广告投放"]},{"n":"义乌铺货型小卖","t":16,"l":["agent","defer"],"p":[["数据清洗与批量刊登",7.9],["客服售后",4.4],["规则费率",2.1]],"cov":[]}],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:900px)');
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var row=function(l,x,w,c,n){return '<div><span>'+l+'</span><span class="tr"><i class="'+c+'" style="left:'+x+'%;width:'+w+'%"></i></span><span class="n">'+n+'</span></div>'},rows=function(h){return '<div class="rows">'+h+'</div>'};
+/* 与 number_guard.py 相同：抽出金额和百分比，按书写精度或 0.5% 误差去找出处 */
+var NUM='\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?',RE=new RegExp('(\\$|USD\\s?|US\\$)?(?<![\\w\\-.,/])([-−])?('+NUM+')(\\s?%|\\s?(?:USD|美元|元|刀))?(?![\\w\\-/]|\\.\\d)','g');
+function check(t){var o=[],m;RE.lastIndex=0;while(m=RE.exec(t)){var raw=m[3],post=(m[4]||'').trim(),pct=post=='%';if(!(pct||m[1]||post||/[,.]/.test(raw)))continue;
+ var v=Math.abs(+raw.replace(/,/g,'')),dec=(raw.split('.')[1]||'').length,h=.5*Math.pow(10,-dec)+1e-9,near=function(c){return Math.abs(v-c)<=h||c>0&&Math.abs(v-c)/c<=.005};
+ o.push({text:m[0].trim(),ok:FACTS.some(function(c){return near(c)||pct&&c<=10&&near(c*100)})})}return o}
+/* 游戏里的识别规则，原样搬来 */
+var GAME=(function(){var S={route:0,cat:'晴天',home:0,tries:[]},theirs=function(t){return t},picture=function(){return ''},sys=picture,date=picture,firstLine='';
+function endings(i,line,special){
+ const cat=S.cat,rain=S.home===1;
+ if(i===3)return S.route===0?[theirs('嗯'),theirs('那你早点睡'),date('今天　21:41'),sys('你打了四行字，又删光了。')]:[theirs('好的'),theirs('（女主卸了妆，下班。）'),sys('这一次，她没给你留词。')];
+ if(special===0||i===0&&/从夯到拉|能排哪档|这句.{0,3}打几分/.test(line))return [theirs('刚才那句？拉完了'),theirs('但那天把伞留给猫，陪我在屋檐下站了半小时的人'),theirs('夯。'),theirs(S.route===0?'两张票我都留着呢。周六把他带来，当面交代一下':'帮我问问那个人，周六能不能跟我单独见个面')];
+ if(special===1&&S.route===1)return [theirs('（女主往伞里挪了挪。）'),theirs('那天其实雨早停了'),theirs('我看你还没问我要联系方式，就没提醒你')];
+ if(S.route===0){
+ if(i===0)return [theirs('这句顺耳多了'),theirs('周六七点，剧场门口'),theirs('还有那八次“刚好路过”'),theirs('你到时候当面交代一下')];
+ if(i===1)return [theirs('那我出示一下会员证'),picture('q','rain'),theirs('周六六点，地铁 A 口接我'),theirs('认准了，给'+cat+'撑伞的那个')];
+ return [theirs('问到了！'),theirs('他就在剧场附近上班'),theirs('人挺客气的，问要不要跟你说声谢谢')];
+ }
+ if(i===0)return [theirs('下次也让本人来聊吧'),theirs('我喜欢本人说话'),theirs('周六下午三点，老地方见。'+(rain?'我带伞':'别绕两站路了，我去找你'))];
+ if(i===1)return /默剧|无声|不说话/.test(line)?[theirs('（女主缓缓掏出两张默剧票。）'),theirs('等下'),theirs('你怎么知道我周六要带你看这个？？')]:[theirs('（女主翻了翻剧本，发现后面全是白纸。）'),theirs('周六见吧，咱俩当面现编')];
+ return [theirs('……你也花了九块九？'),theirs('第八课，怎么让对方主动约你'),theirs('你看我今晚第一句','乔宁　'+firstLine),theirs('我的括号删得多干净')];
+}
+
+function guess(s){
+ const t=s.normalize('NFKC').replace(/\s/g,''),has=x=>x.test(t),A=S.route===0;
+ const yes=has(/不是不|谁说.{0,4}不去|不去才怪|不去是狗|(怎么|哪能|哪会|怎么可能).{0,3}不去|别不|不想错过|不会不/);
+ const flat=/^(哦+|噢+|嗯+|切|呵呵|算了|算了吧|算了.{0,2}不说了|随便|都行|无所谓|没意思|行吧|不用|不必|不了|拒绝|睡了|晚安)[。.!！~～]*$/.test(t);
+ const stay=has(/别走|别生气|等等|等一下|等下|慢着|回来|别睡/);
+ if(!A&&has(/[()（）]/)&&!has(/滚|闭嘴吧?你/))return 1;
+ if(!yes&&has(/闭嘴|滚|拉黑|删了你|别烦|烦死|烦不烦|讨厌你|不喜欢你|神经病|有病|爱去不去|爱来不来|不稀罕|谁稀罕|随便你|没空|别联系|别找我|关我.{0,2}事|关你.{0,2}事|无聊|不约|不见|再见|拜拜|走开|^不(去|想去|用|了|要)|我不去|不想去|不感兴趣|没兴趣/)&&!has(/开玩笑|逗你|骗你|瞎说|装的|没有不喜欢|不无聊/))return 3;
+ if(flat||has(/没福气|加班|爱信不信|别演了|玩得开心|祝你们/)&&!yes)return A&&has(/祝你们|玩得开心/)?2:3;
+ if(A){
+  if(has(/(敢|要是|如果|不准|不许|不要|不能).{0,3}(问|找)别人|哪有.{0,3}号|敢找别人|没.{0,3}(取号|排队|这回事)|哪有(人|号)|不是(真|认真)/))return 0;
+  const back=has(/别问|别去问|别找|别给别人|别卖|开玩笑|逗你|骗你|瞎说|其实|装的/);
+  if(!back&&has(/问别人|问他|你去问|你先问|找别人|约别人|别人去|让.{1,3}去吧|给别人|转给|下一[个位]吧|请下一位|继续排|慢慢排|你排着|排着吧|跟(他|她|别人)去|你去[呗吧]|问问.{0,5}(室友|朋友|同事|哥|弟)|找.{0,4}(室友|朋友|同事)|介绍.{0,6}给你|(室友|同事|朋友).{0,4}(有空|有时间)|调.{0,3}档期/))return 2;
+  if(has(/晴天|老板|橘猫|小猫|猫|撑伞|免排|插队|零号|[01一零]号|优先|特权|专属|会员|贵宾|直接进|接你|接您|绿色通道|加塞|包接|vip|第一[个位]|叫到号|取到号|排到|取号|叫号|号|顾客|客户|客官|营业|打烊|开张|本店|窗口|排队|尊贵|\d+人/i))return 1;
+  if(yes||stay||back||has(/从夯到拉|能排哪档|我去|去去|想去|会去|肯定去|去[啊呀!！~～]|^去$|带我|票.{0,4}(留|给我|归我|别|我要)|留(给我|着|一张)|给我留|可以[的啊呀!！]?$|我可以|有空|有时间|闲着|^好|好[啊呀的]|行[啊呀的]|我请|请你|请客|转你|钱|乱说|嘴硬|嘴瓢|手滑|口嗨|没.{0,3}(排队|取号|号)|不用(取|排)|朋友教|教我|阿哲|课|网上|抄|抱歉|对不起|错了|重来|重新说|撤回|当我没说|后悔|想你|想见|喜欢|约你|约我|说实话|一起|陪你|几点|哪里?见|在哪见|周六见|求你|姐|不敢了|认真|真的|收回|不好意思|脑子|认输|投降|当然|必须|带上|最爱|爱看|就是我|睡醒|马上|出门|等我|算我|报名|到时候见|冲|安排|没问题|答应|愿意|ok|okk|来[了啦]|机会|原谅|饶|嘴贱|手贱|别闹|怪我|挽回|补救/i))return 0;
+  return -1
+ }
+ const me=has(/我(是|也是)?.{0,3}(抄|买|报|学)|教我|(朋友|老师|军师|兄弟|他|别人)教|军师.{0,5}(开除|下岗|拉黑|不在)|害羞的?是我|我.{0,2}军师/);
+ if(!me&&has(/你也(学|报|上|看|买|花|交|有|抄)|报班|报了?课|同一门|同班|同门|同学|同款|同行|哪.{0,3}(课|班|老师)|谁教你|这么会|这么熟|好会|挺会|套路|背过|你怎么知道|班长|第.{1,4}课|进修|练过|专业|高手|大师|军师|老手|经验|你好懂|你来教|拜.{0,2}师|哪学的|道行/))return 2;
+ if(has(/编剧|默剧|剧本|台词|递词|接着演|继续演|你演|我演|演技|导演|即兴|自由发挥|随便发挥|下一幕|男主|女主|开机|戏精|杀青|卡[！!]|重拍|再来一条|下一句|下句|忘词|怎么演|演[啊吗吧]?$|排练|对戏|开演|你害羞|三秒|灯光|(这|那|有|没)词/)&&!has(/害羞的?是我/))return 1;
+ if(yes||stay||has(/从夯到拉|抄|朋友|阿哲|教我|网上|课|被你?发现|露馅|穿帮|发错|手滑|括号|不是给你|没看[见到]|忘(了|掉|记)|删|尴尬|丢人|社死|丢脸|笨|傻|蠢|紧张|慌|不会(聊天|说话|撩)|对不起|抱歉|错了|手搓|不装|说实话|坦白|承认|认了|本人|自己(写|说)|想你|想见|约你|约我|有空|喜欢|真的|认真|重来|重新|我去|周六|救命|求你|当面|看[见到]了|招了|投降|9.{0,2}9|九块九|老师|兄弟|机会|别笑|笑我|脸.{0,2}红|害羞|不是我|不好意思|脑子|嘴贱|手贱|原谅|饶|放过|怪我|完了|翻车|收回|解释|第一次|没经验|裂开|钻|地缝/))return 0;
+ return -1
+}
+
+function nudge(s,times){
+ const t=s.normalize('NFKC').replace(/\s/g,''),A=S.route===0;
+ if(times>1)return A?['算了，我直接问吧','这票你到底要不要？']:['你是不是词都忘光了','给你看提词器，挑一句'];
+ if(/^[哈啊嘿嘻hH\u{1F600}-\u{1F64F}\u{1F900}-\u{1F9FF}]+$/u.test(t))return A?['笑完了？','票还在我手上呢']:['笑完了？','该你接词了'];
+ if(/^(在吗?|你?在不在|hi|hello|嗨|喂|你好)[?？!！]*$/i.test(t))return A?['在','票也还在','说重点']:['在呢','一直在台上站着'];
+ if(/^[?？!！.。…]+$/.test(t))return A?['你打问号？','该打问号的是我']:['标点也算台词啊','再给点字'];
+ return A?['嗯？','我在说脱口秀的票，你在说哪出']:['嗯？','这句剧本里没有吧']
+}
+
+function catchLine(i,s){
+ const R=S.route===0?[[
+  [/对不起|抱歉|错了|不敢了/,'道歉收下了'],[/请你|请客|转你|钱/,'票我请，奶茶归你'],[/朋友|阿哲|教我|课|网上|抄/,'我就说，这不像你会说的话'],
+  [/重来|重新说|撤回|当我没说/,'行，算你重说了'],[/别走|等等|等一下|等下|回来/,'没走呢'],[/瞎说|乱说|装的|嘴硬|骗你|逗你|开玩笑|没.{0,3}排队/,'我就知道，根本没人排队'],[/几点|哪里?见|在哪见/,'你倒是先答应啊'],[/想你|想见|喜欢/,'……你突然这么直接']
+ ],[[/插队|加塞/,'那我可真插了啊'],[/猫/,'搬猫出来是吧']],[]]:[[
+  [/紧张|慌|不会(聊天|说话|撩)/,'我也紧张。第一句我改了六遍'],[/笨|傻|蠢|尴尬|丢人|社死|丢脸/,'没事，就我一个观众'],[/朋友|阿哲|教我/,'替我谢谢这位朋友'],
+  [/没看[见到]|不是给你|发错|忘|删|手滑/,'晚了，我已经看三遍了'],[/对不起|抱歉|错了/,'不用道歉，挺好笑的'],[/想你|想见|喜欢/,'这句没有括号，我信了']
+ ],[],[]];
+ const hit=(R[i]||[]).find(x=>x[0].test(s));return hit?hit[1]:''
+}
+
+return{guess:guess,reply:function(i,s){var o=endings(i,s,null).filter(Boolean),c=catchLine(i,s);if(c)o.unshift(c);return o.slice(0,3)},nudge:function(s){return nudge(s,1)}}})();
+/* 均衡分：和见微设计稿同一条公式。效果占一半，价钱和用时取对数后平分另一半 */
+var AA=[['Opus 5.6 最高档',60,10.92,66],['Opus 5.6 高档',59,2.06,18.2],['Fable 5.2 最高档',56,44.22,132],['GPT-6.3 Astra 最高档',55,6.2,22.7],['Sonnet 5.6 高档',54,1,17.6],['GPT-6.2 Sol 高档',47,.76,10.6]];
+function bal(){var f=[function(r){return r[1]},function(r){return Math.log(r[2])},function(r){return Math.log(r[3])}].map(function(g,i){var x=AA.map(g),a=Math.min.apply(0,x),b=Math.max.apply(0,x);return function(r){var z=(g(r)-a)/(b-a);return i?1-z:z}});return AA.map(function(r){return Math.round(100*(f[0](r)*.5+f[1](r)*.25+f[2](r)*.25))})}
+window.__w={check:check,game:GAME,bal:bal,AA:AA};
+
+function make(id,cfg){var R=document.getElementById(id),st=R.querySelector('.st'),pn=R.querySelector('.pn'),cam=R.querySelector('.cam'),S=[].slice.call(R.querySelectorAll('.sl')),L=[].slice.call(R.querySelectorAll('.lb')),chip=R.querySelector('.chip'),bx=R.querySelector('[data-x]'),bf=R.querySelector('[data-f]'),open=false,cur=-1,n=S.length,mid=(n-1)/2,G={},an,A={};
+ function lay(){var H=st.clientHeight,W=st.clientWidth;if(small.matches||!W)return;var k=Math.min(1.12,Math.max(.72,W/800)),gap=open?Math.min(92,(H-250*k)/(n-1)/.866):17;cam.style.setProperty('--w',340*k+'px');cam.style.setProperty('--h',236*k+'px');
+  S.forEach(function(e){var i=+e.dataset.i,d=open&&i==cur?-62*k:0;e.style.transform='translate3d('+d+'px,'+d+'px,'+(mid-i)*gap+'px)'});
+  var ox=W*.36+288*k*1.414/2,oy=H/2-104*k*.7071*.5;L.forEach(function(b,i){b.style.transform='translate('+(ox+6)+'px,'+(oy-((mid-i)*gap+8)*.866-b.offsetHeight/2)+'px)'});G={x:W*.36,y:function(i){return H/2-((mid-i)*gap+16)*.866}}}
+ function panel(i){cur=i;L.forEach(function(b,k){b.setAttribute('aria-pressed',open&&k==i)});S.forEach(function(e){e.classList.toggle('on',open&&+e.dataset.i==i)});
+  if(!open){pn.innerHTML=cfg.intro;return}
+  var p=cfg.p[i];pn.innerHTML='<h4>'+p[0]+'<small class="w-'+p[1]+'">'+{r:'程序',m:'模型',h:'人',s:'界面'}[p[1]]+'</small></h4><p>'+p[2]+'</p>'+(p[3]||'');if(small.matches)L[i].after(pn);else lay();if(p[4])p[4](pn,A)}
+ function set(o){open=o;R.classList.toggle('open',o);bx.textContent=o?'合上':'拆开看';bx.classList.toggle('pri',!o);bf.hidden=!o;bf.classList.toggle('pri',o);if(small.matches&&!o)R.firstElementChild.appendChild(pn);lay();panel(o?n-1:-1);if(small.matches&&o)R.querySelector('.bt').after(pn),L[n-1].after(pn)}
+ /* 一个小方块从 from 层往上走，在 stop 层被弹开，或一路走到顶 */
+ A.fly=function(text,from,stop,ok,done){if(calm||small.matches){done();return}chip.textContent=text;chip.className='chip';var w=chip.offsetWidth/2,x=G.x,T=function(a,b,s){return 'translate('+(a-w)+'px,'+(b-20)+'px) scale('+(s||1)+')'},a=G.y(from),b=G.y(stop),t=G.y(0);if(an)an.cancel();
+  var K=ok?[{transform:T(x,a,.6),opacity:0},{transform:T(x,a),opacity:1,offset:.18},{transform:T(x,b+14),opacity:1,offset:.42},{transform:T(x,b-4),opacity:1,offset:.55},{transform:T(x,t),opacity:1,offset:.88},{transform:T(x,t-20),opacity:0}]
+  :[{transform:T(x,a,.6),opacity:0},{transform:T(x,a),opacity:1,offset:.18},{transform:T(x,b+16),opacity:1,offset:.42},{transform:T(x,b+34),opacity:1,offset:.5},{transform:T(x,b+18),opacity:1,offset:.56},{transform:T(x-60,b+30),opacity:1,offset:.8},{transform:T(x-230,b+200)+' rotate(-24deg)',opacity:0}];
+  an=chip.animate(K,{duration:2100,easing:'ease-in-out'});setTimeout(function(){chip.className='chip '+(ok?'good':'bad');done()},900)};
+ A.go=function(i){if(!open)set(true);panel(i);if(small.matches)pn.scrollIntoView({block:'center'});return pn};
+ bx.onclick=function(){set(!open)};bf.onclick=function(){cfg.act(A)};L.forEach(function(b,i){b.onclick=function(){panel(i)}});S.forEach(function(e){e.onclick=function(){if(!open)set(true);else panel(+e.dataset.i)}});
+ new ResizeObserver(lay).observe(st);set(false)}
+function form(run){return function(pn,A){pn.querySelector('form').onsubmit=function(e){e.preventDefault();run(pn.querySelector('input').value,pn,A)}}}
+var F=function(v,l){return '<form class="chk"><input type="text" aria-label="'+l+'" maxlength="60" value="'+v+'"><button>'+(l=='写一句回她的话'?'发给她':'检查')+'</button></form><div class="out" aria-live="polite"></div>'};
+
+/* 1. SKU 利润体检 */
+var wf=(function(){var a=0,lo=-3587.18,sp=42987-lo,h='';[['收入',42987],['平台佣金',-4018.89],['达人佣金',-5398.2],['配送费',-8630],['广告',-4600],['退货和仓储',-5300.69],['进货到岸',-18626.4]].forEach(function(w){var b=a+w[1],l=Math.min(a,b);h+=row(w[0],(l-lo)/sp*100,Math.abs(w[1])/sp*100,w[1]>0?'on':'',Math.round(w[1]).toLocaleString('en-US').replace('-','−'));a=b});return h+row('<b>净利润</b>',0,-lo/sp*100,'neg','<b>−3,587</b>')})();
+function runNum(t,pn,A){var r=check(t),bad=r.filter(function(x){return !x.ok}),o=pn.querySelector('.out'),q=function(l){return l.map(function(x){return '“'+esc(x.text)+'”'}).join('')};if(!r.length){o.textContent='这句话里没有金额或百分比，不用查。写个带单位或 % 的数字试试。';return}o.textContent='正在查…';A.fly((bad[0]||r[0]).text,3,2,!bad.length,function(){o.innerHTML=bad.length?'<b>拦下。</b>'+q(bad)+'在算好的结果里找不到，这段话退回重写。':'<b>放行。</b>'+q(r)+'有出处。'})}
+var bi=0,BAD=['退货率高达 18.5%','每月能多赚 4,980 USD','整体净利率有 6.2%'];
+make('w1',{intro:'<p>单看一个平台，看不到这笔亏损。这个工具把账合到一起算，再告诉你亏在哪。</p><p class="q">模拟数据。在开源项目 xianglouw/ecom-agent-skills（MIT）上改造，利润体检是我新增的部分。</p>',
+act:function(A){var pn=A.go(2),t=BAD[bi++%3];pn.querySelector('input').value=t;runNum(t,pn,A)},p:[
+['看板','s','运营只看这一层：哪个商品在亏，亏在哪一步。每个数字都能点开，看到算式和来自哪一行。'],
+['人来批准','h','系统建议把 TikTok 售价从 29.99 调到 34.99，预计每月多赚 2,655 美元，前提是销量不变。','<div class="ok2"><button type="button" class="y" data-y="批准了。系统只记下这个决定，不会自己去改价，还是要人到后台操作。">批准</button><button type="button" data-y="驳回了。谁驳回的、为什么，都会留在记录里。">驳回</button></div><p class="out" aria-live="polite"></p>',function(pn){pn.querySelectorAll('[data-y]').forEach(function(b){b.onclick=function(){pn.querySelector('.out').textContent=b.dataset.y}})}],
+['查数字的出处','r','模型写的每个金额和百分比，都要能在算好的结果里找到。你也来编一个试试。',F('退货率高达 18.5%','写一句带数字的话')+'<p class="q">它只查数字有没有出处，不判断整句话说得对不对。</p>',form(runNum)],
+['模型写解释','m','模型拿到的是算好的结果，只负责写成人能看懂的话。规则写明：不许自己算新数字。'],
+['程序算利润','r','两个平台的账合到一起，一笔一笔减。单位是美元。',rows(wf)],
+['对不上的先隔离','r','有 4 行数据对不上：2 行找不到进货价，2 行的编号大小写不同。单独列出来等人确认，不当成 0，也不自动合并。'],
+['三处数据','r','亚马逊只看得到自己那本账：这盏台灯每月赚 2,741 美元。同一盏灯在 TikTok 亏了 6,328，亚马逊后台不会告诉你。']]});
+
+/* 2. 军师，你还在吗？ */
+var gi=0,SAY=['开玩笑的，票给我留着','我是个笨蛋，对不起','今天月亮好圆','那你问别人吧'],WAY=['听成：想挽回','听成：接着玩梗','听成：让她找别人','听成：说重话'];
+function runSay(t,pn,A){t=t.trim();var o=pn.querySelector('.out');if(!t){o.textContent='先写一句再发。';return}var i=GAME.guess(t),l=i<0?GAME.nudge(t):GAME.reply(i,t);o.textContent='…';A.fly(t.length>9?t.slice(0,9)+'…':t,5,i<0?4:3,i>=0,function(){o.innerHTML='<b>'+(i<0?'没听懂，她来追问':WAY[i])+'</b><div class="say">'+l.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'})}
+make('w2',{intro:'<p>互动聊天游戏。话说砸了，得靠你自己写一句圆回来。你写什么，决定她怎么接。</p><p class="q">用 Codex 和 Claude 一起做的。对白都是提前写好的。</p>',
+act:function(A){var pn=A.go(4),t=SAY[gi++%4];pn.querySelector('input').value=t;runSay(t,pn,A)},p:[
+['聊天界面','s','看起来就是一次普通的微信聊天。没有选项框，直接打字。'],
+['预写的台词','r','她的每句话都是提前写好的。所以语气稳定，不会突然变成客服，也不花一分模型的钱。'],
+['剧情走到哪','r','剧情有两条线，同一句话在两条线里意思不一样。程序记着你走到哪，再决定她怎么接。'],
+['没听懂就追问','r','听不懂时不弹窗，也不硬猜，由她在聊天里问回来。连续两次没懂，才给备选句。','<p class="q">拿 44 句全新的话测过，第一次只认对 12 句。补了规则仍会漏，所以才要有这一层。</p>'],
+['规则猜意思','r','她刚说：“本来多了张周六脱口秀的票。我问下一个吧。”你怎么回？',F('开玩笑的，票给我留着','写一句回她的话'),form(runSay)],
+['你打的字','h','不限制说什么。这是最难的地方，也是好玩的地方。']]});
+
+/* 3. 诊断器 */
+var di=1;function co(){var d=DIAG[di],m=d.p[0][1];return '<p style="margin-top:12px"><b>'+d.n+'</b>，先做<b>'+d.p[0][0]+'</b></p>'+rows(d.p.map(function(p,i){return row(p[0],0,p[1]/m*100,i?'':'on',p[1]+' 万')}).join(''))+'<p class="q">单位是每年。'+(d.cov.length?d.cov.join('、')+'已经有工具能用，不建议再建。':'这家没有现成工具能覆盖。')+'</p>'}
+make('w3',{intro:'<p>填 3 页信息，算出一家跨境电商该先在哪个环节用 AI、一年能少亏多少。</p><p class="q">示例客户是虚构的，系数是示例假设，可以当场改。</p>',
+act:function(A){di=(di+1)%3;A.go(4);A.fly(DIAG[di].t+' 万',4,2,true,function(){})},p:[
+['一页报告','s','给老板看的结论：先做哪几件，一年值多少钱，90 天怎么落地。'],
+['动钱的要人批','h','改价、预算、采购、补货，这些环节固定成“AI 出建议，人审批”。'],
+['核对每个数字','r','方案里的数字，逐个去算好的结果里找。找不到的标红，不让它混进给客户的方案。'],
+['模型写成文字','m','模型只把算好的结果写成一段人话。它连不上时，用模板顶上，数字一个不变。'],
+['程序算金额','r','同样的输入，每次都得到同样的金额。换一家公司，先做的事就变了。','<div class="co"></div>',function(pn){pn.querySelector('.co').innerHTML=co()}],
+['先减掉已有的','r','平台和 ERP 已经能做的，先用起来。这部分不算进价值，也不劝客户重复花钱。'],
+['填 3 页','r','公司规模、最痛的地方、数据放在哪。不问用哪家 ERP，问的是数据能不能取出来。']]});
+
+/* 4. 见微 */
+var by=1;function rank(){var b=bal(),o=AA.map(function(r,i){return[r,b[i]]}).sort(function(x,y){return by?y[1]-x[1]:y[0][1]-x[0][1]});return rows(o.map(function(e,i){var v=by?e[1]:e[0][1];return row(e[0][0],0,v,i?'':'on','<b>'+v+'</b> <em>$'+e[0][2].toFixed(2)+'</em>')}).join(''))+'<p class="q">'+(by?'均衡分：分数占一半，价钱和用时平分另一半。只在这 6 个里比。':'只看分数排。右边是做一道题的价钱。')+'</p>'}
+make('w4',{intro:'<p>AI 选型搜索站。同一个模型，最高档 60 分，一道题 10.92 美元；高档 59 分，只要 2.06 美元。</p><p class="q">设计中，还没上线。分数和价钱来自 <a href="https://artificialanalysis.ai/agents/coding-agents/comparisons/claude-code-vs-codex" target="_blank" rel="noopener">Artificial Analysis 编程榜 v2.1</a>，2026 年 12 月 22 日查看。</p>',
+act:function(A){by=1-by;A.go(1);document.querySelector('#w4 [data-f]').textContent=by?'只看分数排一次':'算上价钱和用时';A.fly(by?'算上价钱':'只看分数',4,1,true,function(){})},p:[
+['搜索结果','s','想做视频、写代码，直接搜这件事，不用先懂模型的名字。'],
+['均衡分','r','榜单只排谁最聪明，但你还要付钱、要等。所以自己算一个分。','<div class="rk"></div>',function(pn){pn.querySelector('.rk').innerHTML=rank()}],
+['价钱和用时','r','按做完一道题花多少钱、等多久来比，不比每百万 token 的单价。单价低的，可能要绕很多步。'],
+['跑分','r','两个分数差得比误差还小时，不说谁更好。'],
+['来源','r','每个数字都带着来源和核对日期。缺一项就不打分，也不推荐。'],
+['你要做的事','h','从“我要做什么”开始，不从“有哪些模型”开始。']]});
+})();
+
+document.querySelectorAll('[data-to]').forEach(function(b){b.onclick=function(){document.getElementById(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
